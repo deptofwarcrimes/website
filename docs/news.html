@@ -215,6 +215,10 @@ footer{display:flex;justify-content:space-between;gap:18px;margin-top:12px;color
 @media(max-width:650px){.social-pulse .platform-row-head{padding:12px 11px;gap:9px}.social-pulse .platform-icon{width:33px;height:33px;flex-basis:33px;font-size:15px}.social-pulse .platform-name{font-size:14px}.social-pulse .platform-context{font-size:8px}.social-pulse .platform-link{padding:8px 7px;font-size:8px}.social-pulse .platform-row-body{padding:11px}.social-pulse .platform-topic-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.social-pulse .platform-topic{min-height:54px;padding:9px;font-size:10px}.social-pulse .social-toolbar-text{font-size:9px}}
 @media(max-width:370px){.social-pulse .platform-topic-list{grid-template-columns:minmax(0,1fr)}.social-pulse .platform-link{font-size:8px}.social-pulse .platform-row-head{gap:6px}}
 
+/* Homepage introduction and wayfinding */
+.home-intro{position:relative;overflow:hidden;margin:24px 0 20px;padding:clamp(24px,4vw,48px);border:1px solid #47605d;background:radial-gradient(circle at 90% 0%,#b6784938,transparent 36%),linear-gradient(120deg,#102c2b,#101d22 62%,#192821);box-shadow:0 18px 50px #0005}
+.home-intro:after{content:"";position:absolute;right:-40px;top:-100px;width:280px;height:280px;border:1px solid #b8d4b322;border-radius:50%;box-shadow:0 0 0 35px #b8d4b309,0 0 0 70px #b8d4b307;pointer-events:none}
+.home-intro-content{position:relative;z-index:1;max-width:700px}.home-intro-kicker{color:#a7d4b6;font:800 10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.home-intro h1{margin:14px 0 12px;color:#f3f2e5;font:700 clamp(32px,5vw,55px)/1.02 Georgia,serif;letter-spacing:-.045em}.home-intro p{max-width:570px;margin:0;color:#c6d8d0;font-size:clamp(14px,1.6vw,16px);line-height:1.6}.home-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.home-links a{display:inline-flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #77988a;color:#e5f0e5;font:800 11px var(--mono);transition:background .15s,border-color .15s}.home-links a:first-child{background:#d4a07b;border-color:#d4a07b;color:#17231f}.home-links a:hover{background:#e4c3a4;border-color:#e4c3a4;color:#17231f}.home-section-label{display:flex;align-items:center;gap:12px;margin:0 0 10px;color:#afc9bf;font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.home-section-label:after{content:"";height:1px;flex:1;background:#45615b}@media(max-width:560px){.home-intro{margin-top:17px;padding:24px 20px}.home-links a{flex:1 1 auto;justify-content:space-between}.home-intro:after{opacity:.5}}
 </style>
 <meta property="og:title" content="THE PULSE — U.S. News Brief | Nov. 7, 2026">
 <meta property="og:description" content="Five sourced U.S. news stories in an animated editorial briefing.">
@@ -629,6 +633,19 @@ footer{display:flex;justify-content:space-between;gap:18px;margin-top:12px;color
   <div class="snapshot"><span class="live-dot" aria-hidden="true"></span>HOURLY BRIEF <small id="snapshot-date">DEC 19, 2026 · 20:16 UTC</small></div>
 </header>
 <main>
+<section class="home-intro" aria-labelledby="home-title">
+  <div class="home-intro-content">
+    <div class="home-intro-kicker">Department of War Crimes / Independent public-interest coverage</div>
+    <h1 id="home-title">Follow the stories.<br>Examine the record.</h1>
+    <p>Explore reporting, timelines, and public records on war, power, and accountability.</p>
+    <nav class="home-links" aria-label="Explore the site">
+      <a href="https://deptofwarcrimes.net/us-war-crimes" target="_top">U.S. war crimes <span aria-hidden="true">↗</span></a>
+      <a href="https://deptofwarcrimes.net/gaza-timeline" target="_top">Gaza timeline <span aria-hidden="true">↗</span></a>
+      <a href="https://deptofwarcrimes.net/foreign-influence" target="_top">Foreign influence <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</section>
+<div class="home-section-label">The latest / headline briefing</div>
 <section class="board brief-console" aria-label="Eight-category animated news briefing">
 <div class="feature" id="feature" aria-roledescription="carousel" aria-label="Trending news carousel">
   <div class="features-top"><span class="pill"><i aria-hidden="true"></i> TOP STORY ROTATION</span><span class="counter" id="counter"><b>01</b> / 05</span></div>
