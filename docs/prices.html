@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>U.S. Staple Prices | Animated BLS Price Timeline · Sep 2026</title>
+  <title>U.S. Staple Prices | Animated Price Timeline · Sep 2026</title>
   <!-- Embedded Tailwind utilities: single-file, works without CDN or internet. -->
   <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -2280,7 +2280,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
           <span class="intro-brand-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17 10 8l4 4 6-7" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 5h3v3" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span>
           <span>PRICE INTELLIGENCE <span style="color:#7183a2">/ U.S. DATA</span></span>
         </div>
-        <div class="intro-status"><i class="intro-live-dot"></i><span>BLS DATA <span style="color:#bdeee4">VERIFIED</span></span></div>
+        <div class="intro-status"><i class="intro-live-dot"></i><span>PRICE DATA <span style="color:#bdeee4">VERIFIED</span></span></div>
         <button class="intro-header-skip" type="button" onclick="finishPriceIntro()">SKIP ↗</button>
       </div>
       <div class="intro-main">
@@ -2295,7 +2295,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
           <div class="intro-facts" aria-label="Data scope">
             <div><span class="intro-fact-num">24</span><span class="intro-fact-label">MONTHS TRACKED</span></div>
             <div><span class="intro-fact-num">04</span><span class="intro-fact-label">PRICE SERIES</span></div>
-            <div><span class="intro-fact-num">BLS</span><span class="intro-fact-label">OFFICIAL SOURCE</span></div>
+            <div><span class="intro-fact-num">FRED</span><span class="intro-fact-label">DATA SOURCE</span></div>
           </div>
         </div>
         <div class="intro-display">
@@ -2328,7 +2328,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
         </div>
       </div>
       <div class="intro-bottom">
-        <span class="intro-bottom-note">DATA: U.S. BLS / FRED <span style="color:#4b5873">·</span> LAST MONTH: SEP 2026</span>
+        <span class="intro-bottom-note">DATA: FRED <span style="color:#4b5873">·</span> LAST MONTH: SEP 2026</span>
         <div class="intro-controls">
           <span class="intro-auto" id="introAutoText">ENTERING DASHBOARD IN 9s</span>
           <button type="button" class="intro-skip" onclick="finishPriceIntro()" id="introSkipBtn" aria-label="Skip intro and enter dashboard">ENTER DASHBOARD <span aria-hidden="true">→</span></button>
@@ -2367,7 +2367,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
       <div>
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 text-fuchsia-300 font-mono text-[11px] uppercase tracking-widest mb-3">
           <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span>
-          U.S. City Average · BLS Average Price Terminal
+          U.S. City Average · Average Price Terminal
         </div>
         <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.03]">
           U.S. Staple Price <span class="bg-gradient-to-r from-fuchsia-400 via-sky-400 to-amber-300 bg-clip-text text-transparent">Dynamics</span>
@@ -2396,7 +2396,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
         </div>
 
         <div class="font-mono text-[11px] text-slate-400 text-left lg:text-right leading-relaxed">
-          Verified: <span class="text-slate-200">BLS CPI Average Price Release</span><br>
+          Verified: <span class="text-slate-200">FRED average price series</span><br>
           Latest month: <strong class="text-fuchsia-300">Sep 2026</strong> · Verified: Nov 7, 2026<br>
           Next scheduled release: <span class="text-slate-200">Nov 10, 2026</span>
         </div>
@@ -2404,7 +2404,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
     </header>
 
     <!-- Latest *released* national prices remain visible while the historical loop plays. -->
-    <section class="rounded-2xl mb-5 border border-emerald-500/25 bg-slate-950/70 px-4 py-3.5" aria-label="Latest verified BLS prices">
+    <section class="rounded-2xl mb-5 border border-emerald-500/25 bg-slate-950/70 px-4 py-3.5" aria-label="Latest verified prices">
       <div class="flex flex-wrap gap-2 items-center justify-between mb-3">
         <div class="text-[11px] font-mono font-semibold tracking-wider text-emerald-300 uppercase flex items-center gap-2">
           <span class="inline-block w-2 h-2 bg-emerald-400 rounded-full"></span> Latest official monthly snapshot · September 2026
@@ -2629,12 +2629,12 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
         <div class="font-display font-bold text-white text-base">Statistical Methodology & Data Integrity</div>
         <p class="text-slate-400">
           Large animated cards show the <strong>price published for the selected month</strong> (not the period average). Range and standard deviation use the entire chosen time window. The visual cursor moves smoothly between monthly observations, but card prices always reflect real published monthly data.
-          <strong>October 2025</strong> is omitted for white bread, Grade A large eggs, and ground beef due to a temporary federal survey collection suspension; all statistical moments and percentage deltas use strictly published BLS observations without synthetic interpolation.
+          <strong>October 2025</strong> is omitted for white bread, Grade A large eggs, and ground beef due to a temporary federal survey collection suspension; all statistical moments and percentage deltas use strictly published observations without synthetic interpolation.
         </p>
       </div>
       <div class="lg:col-span-5 bg-slate-950/60 border border-slate-800/80 rounded-xl p-4">
         <div class="font-mono text-xs font-semibold text-white uppercase tracking-wider mb-2.5 flex items-center justify-between">
-          <span>Primary FRED / BLS Series</span>
+          <span>FRED Series</span>
           <span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">Verified Active</span>
         </div>
         <ul class="space-y-1.5 font-mono text-xs text-slate-400">
@@ -2659,13 +2659,13 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
     </section>
 
     <footer class="mt-8 text-center font-mono text-[11px] text-slate-500">
-      Source: U.S. Bureau of Labor Statistics (BLS) Average Price Data via FRED. Verified Nov 7, 2026; latest published observation Sep 2026. Static verified snapshot (not a live feed). October data scheduled Nov 10, 2026. Prices differ from local retail prices.
+      Source: Average price data via FRED. Verified Nov 7, 2026; latest published observation Sep 2026. Static verified snapshot (not a live feed). October data scheduled Nov 10, 2026. Prices differ from local retail prices.
     </footer>
   </main>
 
   <script>
     // ============================================================================
-    // 1. VERIFIED BLS / FRED DATASET (Oct 2024 – Sep 2026; checked Nov 7, 2026)
+    // 1. VERIFIED FRED DATASET (Oct 2024 – Sep 2026; checked Nov 7, 2026)
     // 2026-09 final published: gas $4.482/gal, bread $1.830/lb,
     // eggs $2.272/dozen, ground beef $6.792/lb.
     // Source: https://fred.stlouisfed.org/data/APU000074714
@@ -3742,11 +3742,11 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
       const encodedUri = encodeURI(csvContent);
       const link = document.createElement("a");
       link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `us_bls_price_trends_${activeHorizon}m.csv`);
+      link.setAttribute("download", `us_price_trends_${activeHorizon}m.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast(`Exported ${months.length}-month BLS dataset to CSV`);
+      showToast(`Exported ${months.length}-month price dataset to CSV`);
     }
 
     // Spotlight Cursor Tracking
@@ -3762,7 +3762,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 
 
     // ============================================================================
-    // CINEMATIC INTRO: normalized BLS price curves, animated price readouts,
+    // CINEMATIC INTRO: normalized price curves, animated price readouts,
     // timed entrance to the actual 24-month looping dashboard.
     // ============================================================================
     const introOverlay = document.getElementById('priceIntro');

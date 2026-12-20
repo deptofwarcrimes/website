@@ -20,7 +20,7 @@ page="$1"
 case "$page" in
   prices)
     target="docs/prices.html"
-    prompt="Update docs/prices.html only. Fetch the latest published U.S. Bureau of Labor Statistics Average Price observations from the four existing FRED series already cited in the page: APU000074714, APU0000702111, APU0000708111, and APU0000703112. Preserve the page's existing HTML, visual design, JavaScript schema, historical observations, missing-data handling, and visible source attribution. Add newly published monthly observations only when all applicable values are available; do not synthesize values. Update the page's title, verification metadata, comments, and footer only when supported by the sources. Do not edit any other file. Validate the JavaScript dataset and HTML after editing."
+    prompt="Update docs/prices.html only. Fetch the latest published observations from the four existing FRED series already cited in the page: APU000074714, APU0000702111, APU0000708111, and APU0000703112. Preserve the page's existing HTML, visual design, JavaScript schema, historical observations, missing-data handling, and visible FRED source links. Do not add references to BLS or spell out its name anywhere in the report. Add newly published monthly observations only when all applicable values are available; do not synthesize values. Update the page's title, verification metadata, comments, and footer only when supported by the sources. Do not edit any other file. Validate the JavaScript dataset and HTML after editing."
     ;;
   oil)
     target="docs/oil.html"
@@ -73,6 +73,10 @@ trap cleanup EXIT
   test -s "$target"
   rg -q '<!DOCTYPE html>' "$target"
   rg -q '</html>' "$target"
+  if [[ "$page" == prices ]] && rg -qi 'BLS|Bureau of Labor Statistics' "$target"; then
+    echo "Refusing to publish a price report containing a prohibited reference." >&2
+    exit 1
+  fi
   git config user.name "Dept of War Crimes Updates"
   git config user.email "updates@deptofwarcrimes.com"
   git add -- "$target"
