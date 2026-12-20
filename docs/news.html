@@ -226,6 +226,7 @@ body{background:#0b1928;color:#f1eee4}body:before,body:after{display:none}
 .signal-header:before{display:none}.signal-header .mark{border:1px solid #d8b878;background:#0b1928;color:#d8b878;box-shadow:none;border-radius:50%}
 .signal-header .brand,.signal-header .brand-sub,.signal-header .snapshot,.signal-header .snapshot small{color:#e2e9e6}.signal-header .brand em{color:#d8b878}.signal-header .live-dot{background:#8fb7cc;box-shadow:0 0 0 4px #8fb7cc22}
 .home-intro{border-color:#536d79;background:linear-gradient(115deg,#203b50,#102538 74%);box-shadow:none}.home-intro:after{border-color:#bdd1d222;box-shadow:0 0 0 35px #bdd1d20b,0 0 0 70px #bdd1d208}.home-intro-kicker,.featured-card small{color:#d8b878}.home-intro h1{color:#f1eee4;font-weight:400}.home-intro p,.featured-card p{color:#d1dcdd}.home-links a:first-child{background:#d8b878;border-color:#d8b878;color:#122639}.home-links a:hover{background:#f0d4a0;border-color:#f0d4a0;color:#122639}
+.trend-intro{padding:clamp(22px,3.5vw,42px)}.trend-intro:after{opacity:.35}.trend-intro .home-intro-content{max-width:none}.trend-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap}.trend-heading h1{font-size:clamp(32px,4vw,48px);margin:10px 0 6px}.trend-heading p{max-width:520px;font-size:13px}.trend-refresh{font:700 10px var(--mono);letter-spacing:.08em;color:#d8b878}.trend-columns{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.trend-column{border:1px solid #8199a05c;background:#0a1b2ba6;padding:16px 18px}.trend-column h2{font:700 11px var(--mono);letter-spacing:.12em;color:#d8b878;margin:0 0 10px}.trend-column ol{list-style:none;margin:0;padding:0}.trend-column li{border-top:1px solid #d1dcdd22}.trend-column li a{display:block;padding:9px 0;color:#f1eee4;font:14px/1.4 var(--font);text-decoration:none}.trend-column li a:hover{text-decoration:underline}.trend-column a:focus-visible{outline:2px solid #d8b878;outline-offset:3px}.trend-column .trend-message{font-size:12px;color:#b8c8ce;padding:9px 0}.trend-column .trend-source{display:inline-block;margin-top:9px;color:#c3d8e1;font:10px var(--mono);text-decoration:underline}.trend-note{margin-top:14px!important;font-size:11px!important;color:#b8c8ce!important}@media(max-width:650px){.trend-columns{grid-template-columns:1fr}.trend-intro{padding:22px 20px}}
 .home-section-label{color:#8fb7cc}.home-section-label:after{background:#536d79}.featured-card{background:#1a3041;border-color:#536d79;transition:transform .2s,border-color .2s}.featured-card:hover{background:#1a3041;border-color:#d8b878;transform:translateY(-4px)}.featured-card h3{color:#f1eee4;font-weight:400}.featured-card span{color:#d8b878}
 @media(prefers-reduced-motion:reduce){.featured-card{transition:none}}
 </style>
@@ -642,14 +643,14 @@ body{background:#0b1928;color:#f1eee4}body:before,body:after{display:none}
   <div class="snapshot"><span class="live-dot" aria-hidden="true"></span>HOURLY BRIEF <small id="snapshot-date">DEC 20, 2026 · 01:56 UTC</small></div>
 </header>
 <main>
-<section class="home-intro" aria-labelledby="home-title">
+<section class="home-intro trend-intro" aria-labelledby="home-title">
   <div class="home-intro-content">
-    <div class="home-intro-kicker">Department of War Crimes / Independent public-interest coverage</div>
-    <h1 id="home-title">Follow the stories.<br>Examine the record.</h1>
-    <p>Explore reporting, timelines, and public records on war, power, and accountability.</p>
-    <nav class="home-links" aria-label="Explore the site">
-      <a href="#featured-work">Explore investigations <span aria-hidden="true">↓</span></a>
-    </nav>
+    <div class="trend-heading"><div><div class="home-intro-kicker">The Pulse / Public feeds</div><h1 id="home-title">Trending now.</h1><p>Explore topics appearing in public social feeds. Select a topic to see the conversation.</p></div><span class="trend-refresh">REFRESHES EVERY 10 MINUTES</span></div>
+    <div class="trend-columns">
+      <section class="trend-column" aria-labelledby="trend-bluesky-title"><h2 id="trend-bluesky-title">BLUESKY / TRENDING TOPICS</h2><ol id="home-bluesky" aria-live="polite"><li class="trend-message">Checking the public feed…</li></ol><a class="trend-source" href="https://bsky.app/" target="_blank" rel="noopener noreferrer">OPEN BLUESKY ↗</a></section>
+      <section class="trend-column" aria-labelledby="trend-mastodon-title"><h2 id="trend-mastodon-title">MASTODON.SOCIAL / TRENDING TAGS</h2><ol id="home-mastodon" aria-live="polite"><li class="trend-message">Checking the public feed…</li></ol><a class="trend-source" href="https://mastodon.social/explore" target="_blank" rel="noopener noreferrer">OPEN MASTODON ↗</a></section>
+    </div>
+    <p class="trend-note">These are platform-specific topics, not a list of popular search queries. <a href="#social-pulse">See all available social feeds ↓</a></p>
   </div>
 </section>
 <section class="featured-work" id="featured-work" aria-labelledby="featured-title">
@@ -751,7 +752,15 @@ document.getElementById('radar-count').textContent=storyCount+' ACTIVE';document
   function node(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e}
   function link(url,cls,text){const a=node('a',cls,text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
   function topicsFor(p){if(p.mode==='snapshot')return snapFresh?p.items.map((name,i)=>({title:name,url:p.search(name),rank:i+1})):[];return stores[p.id]||[]}
+  function renderHome(){
+    ['bluesky','mastodon'].forEach(id=>{const target=el('home-'+id);if(!target)return;const fragment=document.createDocumentFragment();
+      if(health[id]==='ok'&&stores[id].length){stores[id].slice(0,3).forEach(t=>{const item=node('li');item.append(link(t.url,null,t.title+' ↗'));fragment.append(item)});}
+      else{const item=node('li','trend-message',health[id]==='pending'?'Checking the public feed…':health[id]==='ok'?'No topics returned. Open the platform for more.':'Feed unavailable. Open the platform for current topics.');fragment.append(item);}
+      target.replaceChildren(fragment);
+    });
+  }
   function render(){
+    renderHome();
     const frag=document.createDocumentFragment();
     platforms.forEach(p=>{
       const row=node('article','platform-row');row.style.setProperty('--platform-color',p.color);row.dataset.platform=p.id;
