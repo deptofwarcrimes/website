@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NEWS_PAGE = ROOT / "docs" / "news.html"
 RSS_BASE = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
+TRENDS_RSS = "https://trends.google.com/trending/rss?geo=US"
 CATEGORIES = (
     ("Democrats", "DEMOCRATS", "Politics", "Democratic Party announcement OR Democrats significant event"),
     ("Republicans", "REPUBLICANS", "Politics", "Republican Party announcement OR Republicans significant event"),
@@ -77,7 +78,16 @@ def replace_once(document: str, pattern: str, replacement: str) -> str:
     return updated
 
 
-def update_page(stories: list[dict[str, object]], now: datetime) -> bool:
+def fetch_search_trends() -> list[str]:
+    root = ET.fromstring(fetch_xml(TRENDS_RSS))
+    queries = [(item.findtext("title") or "").strip() for item in root.findall("./channel/item")]
+    queries = [query[:200] for query in queries if query]
+    if not queries:
+        raise RuntimeError("No trending search queries returned")
+    return queries[:5]
+
+
+def update_page(stories: list[dict[str, object]], now: datetime, queries: list[str] | None = None) -> bool:
     document = NEWS_PAGE.read_text(encoding="utf-8")
     for index, story in enumerate(stories, start=1):
         story["id"] = index
@@ -94,6 +104,13 @@ def update_page(stories: list[dict[str, object]], now: datetime) -> bool:
         r'(<small id="snapshot-date">).*?(</small>)',
         lambda match: f"{match.group(1)}{timestamp}{match.group(2)}",
     )
+    if queries is not None:
+        trends = json.dumps({"updated": now.isoformat(), "queries": queries}, ensure_ascii=False).replace("<", "\\u003c")
+        document = replace_once(
+            document,
+            r'(<script type="application/json" id="search-trend-data">).*?(</script>)',
+            lambda match: f"{match.group(1)}{trends}{match.group(2)}",
+        )
     new_document = document
     if new_document != NEWS_PAGE.read_text(encoding="utf-8"):
         NEWS_PAGE.write_text(new_document, encoding="utf-8")
@@ -110,7 +127,12 @@ def main() -> int:
         if args.check:
             print(f"Validated {len(stories)} headline feeds.")
             return 0
-        changed = update_page(stories, datetime.now(UTC))
+        try:
+            queries = fetch_search_trends()
+        except Exception as error:
+            print(f"Trending searches unavailable; retaining previous snapshot: {error}", file=sys.stderr)
+            queries = None
+        changed = update_page(stories, datetime.now(UTC), queries)
     except Exception as error:
         print(f"News update failed: {error}", file=sys.stderr)
         return 1
