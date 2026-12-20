@@ -49,6 +49,16 @@
         .badge-core { background-color: #0c2338; color: #38bdf8; border: 1px solid #1e4b75; }
         .badge-variant { background-color: #261b0b; color: #fbbf24; border: 1px solid #5c3f12; }
         .badge-outlier { background-color: #2b1118; color: #fb7185; border: 1px solid #632233; }
+        /* Keep the audit readable inside the parent page's iframe. */
+        .reading-path { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+        .reading-path a { display:block; padding:16px; border:1px solid #314357; border-radius:6px; background:#101d2b; color:#e2e8f0; text-decoration:none; }
+        .reading-path a:hover { border-color:#7dd3fc; background:#152739; }
+        .reading-path a:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid #7dd3fc; outline-offset:3px; }
+        .reading-path strong { display:block; font-family:'Space Grotesk',sans-serif; font-size:15px; }
+        .reading-path span { display:block; margin-top:6px; color:#b5c3d4; font-size:13px; line-height:1.5; }
+        .section-note { border-left:3px solid #d4a359; background:#18202b; color:#cbd5e1; padding:12px 15px; font-size:13px; line-height:1.55; }
+        @media (max-width:640px) { .reading-path { grid-template-columns:1fr; } header.sticky { position:static; } }
+        @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b0f17] text-slate-200 antialiased selection:bg-[#d4a359] selection:text-slate-950">
@@ -59,7 +69,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div>
                     <div class="flex items-center gap-2.5 text-xs font-mono-code">
-                        <span class="uppercase tracking-widest text-[#d4a359]">Consolidated OSINT Registry</span>
+                        <span class="uppercase tracking-widest text-[#d4a359]">Media research archive</span>
                         <span class="text-slate-600">|</span>
                         <span class="text-slate-400">2024 – Nov 2026</span>
                     </div>
@@ -70,17 +80,17 @@
                 <div class="flex flex-wrap items-center gap-2 text-xs font-mono-code">
                     <span class="bg-[#0b0f17] px-3 py-1.5 rounded-sm border border-slate-800 text-slate-300 flex items-center gap-2">
                         <span class="w-2 h-2 bg-[#d4a359]"></span>
-                        19 TOTAL RECORDS (13 DOMAINS + 6 TIKTOK)
+                        13 WEBSITES + 6 QUERIED HANDLES
                     </span>
                 </div>
             </div>
             <!-- Quick Section Nav -->
-            <nav class="flex items-center gap-2 overflow-x-auto pt-3 mt-3 border-t border-slate-800/70 text-xs font-mono-code"><a href="#evidence" class="px-3 py-1 text-[#d4a359] whitespace-nowrap">Evidence register</a>
-                <a href="#summary" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">01. Summary &amp; Linkages</a>
-                <a href="#domains" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">02. Domain Directory (13)</a>
-                <a href="#tiktok-audit" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">03. TikTok Audit (6)</a>
-                <a href="#network" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">04. Bridges &amp; Themes</a>
-                <a href="#chronology" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">05. Timeline &amp; Caveats</a>
+            <nav aria-label="Audit sections" class="flex items-center gap-2 overflow-x-auto pt-3 mt-3 border-t border-slate-800/70 text-xs font-mono-code"><a href="#evidence" class="px-3 py-1 text-[#d4a359] whitespace-nowrap">Evidence</a>
+                <a href="#summary" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">Overview</a>
+                <a href="#domains" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">Websites</a>
+                <a href="#tiktok-audit" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">Creator accounts</a>
+                <a href="#network" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">Possible connections</a>
+                <a href="#chronology" class="px-2.5 py-1 rounded-sm bg-[#0b0f17] border border-slate-800 hover:border-[#d4a359] text-slate-300 whitespace-nowrap transition">Timeline &amp; limits</a>
             </nav>
         </div>
     </header>
@@ -89,10 +99,15 @@
 
         <aside class="rounded-md border border-sky-800 bg-slate-900 p-5 sm:p-6" aria-label="How to read this audit">
             <p class="font-mono-code text-xs uppercase tracking-wider text-sky-300">Reading guide · December 2026</p>
-            <h2 class="font-heading mt-2 text-xl font-bold text-slate-100">Start with the evidence</h2>
-            <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">The register below identifies individually sourced observations. Audience figures, network links and timeline entries elsewhere are historical research leads unless separately supported. Shared themes or appearances alone do not establish funding or coordination.</p>
+            <h2 class="font-heading mt-2 text-2xl font-bold text-slate-100">A guide to the people, websites and claims</h2>
+            <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">This archive brings together notes on 13 public-figure websites and six queried creator handles from 2024 to November 2026. These are records, not 19 necessarily distinct people. Use the evidence register to see which specific observations have sources.</p>
+            <div class="reading-path mt-5" aria-label="Ways to explore the audit">
+                <a href="#evidence"><strong>What is supported?</strong><span>Read individual observations and open their sources.</span></a>
+                <a href="#domains"><strong>Who and what was examined?</strong><span>Search the websites, then explore the creator accounts.</span></a>
+                <a href="#network"><strong>What needs more research?</strong><span>Explore proposed connections and the historical timeline.</span></a>
+            </div>
+            <p class="section-note mt-4"><strong>How to interpret this:</strong> Audience figures, network links and timeline entries outside the evidence register are historical research leads unless separately supported. Shared themes or appearances alone do not establish funding or coordination.</p>
             <p class="mt-3 text-sm text-slate-300">Recent context: Trump publicly criticized Megyn Kelly, Tucker Carlson, Candace Owens and Alex Jones after their objections to his Iran policy. <a class="text-sky-300 underline underline-offset-4" href="https://abcnews.com/Politics/trump-blasts-maga-influencers-split-iran/story?id=131897807" target="_blank" rel="noopener noreferrer">Read the ABC News report</a>.</p>
-            <a class="mt-4 inline-block text-sm font-semibold text-sky-300 underline underline-offset-4" href="#evidence">Go to the evidence register ↓</a>
         </aside>
 
         <section id="evidence" class="scroll-mt-32 space-y-4"><div class="bg-[#111622] border border-slate-700 rounded-md p-5"><div class="text-xs font-mono-code text-[#d4a359]">REVIEW PASS • 2026-11-29</div><h2 class="text-xl font-bold mt-2">Evidence register</h2><p class="text-sm text-slate-300 mt-2">This register verifies only the specific observations listed below. All original audience figures, graph links, timeline entries and other assertions remain historical research leads unless explicitly supported here. Public statements do not establish payment, ownership or coordination.</p><input id="evidence-search" placeholder="Filter evidence…" class="mt-4 bg-[#0b0f17] border border-slate-700 p-2 rounded w-full text-sm"/><div class="overflow-x-auto mt-4"><table class="w-full text-left text-xs"><thead><tr class="text-slate-400"><th class="p-3">Entity</th><th class="p-3">Observation</th><th class="p-3">Evidence type</th><th class="p-3">Source</th></tr></thead><tbody id="evidence-rows"><tr class="border-t border-slate-800"><td class="p-3 font-bold">Nick Shirley</td><td class="p-3">Lincoln Media Foundation support and fundraising</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://nickshirley.us/support" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Benny Johnson</td><td class="p-3">Official website and show hub</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://www.bennyjohnson.com/" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Tim Pool</td><td class="p-3">Timcast membership offerings</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://alpha.timcast.com/subscribe" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Cam Higby</td><td class="p-3">Fearless Tour team listing</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://fearlessdebates.com/meet-the-team" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Jack Posobiec</td><td class="p-3">Human Events Daily host</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://humanevents.com/daily" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Matt Walsh</td><td class="p-3">Daily Wire programming</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://support.dailywire.com/hc/en-us/articles/52214667449619-Daily-Wire-Show-Schedule-and-How-to-Watch" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Ben Shapiro</td><td class="p-3">Daily Wire programming and joint election coverage</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://www.dailywire.com/news/its-election-day-heres-how-to-watch-with-the-daily-wire" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Chaya Raichik / Libs of TikTok</td><td class="p-3">Newsletter subscription offering</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://www.libsoftiktok.com/about" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Spencer Pratt</td><td class="p-3">Campaign website exists; current campaign status not assessed</td><td class="p-3 text-sky-300">Primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://mayorpratt.com/" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Steven Crowder</td><td class="p-3">Historical Mug Club and Rumble distribution statement</td><td class="p-3 text-sky-300">Historical primary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://www.louderwithcrowder.com/youtube-suspends-louder-crowder-musk" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Joe Redden</td><td class="p-3">Maryland consent order, July 9, 2026; no admission or denial; Maryland securities business bar and $5,000 civil penalty</td><td class="p-3 text-sky-300">Government record</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://oag.maryland.gov/i-need-to/Documents/pdfs/Securities/2026/20250248_Redden_Consent_Order_070926.pdf" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Joe Redden</td><td class="p-3">May 22, 2026 MCU settlement announcement; separate from July order</td><td class="p-3 text-sky-300">Government record</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://oag.maryland.gov/News/pages/Attorney-General-Brown-Announces-Settlement-with-Middle-Class-United,-Inc-for-Nationwide-Social-Media-Investment-Scheme-.aspx" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Joe Redden</td><td class="p-3">Media kit index checked Nov 21; self-reported metrics are not independently measured</td><td class="p-3 text-sky-300">Secondary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://mediakitdb.com/media/MK-1546/" target="_blank" rel="noopener noreferrer">Open source</a></td></tr><tr class="border-t border-slate-800"><td class="p-3 font-bold">Jamie Lujan / JamminLu</td><td class="p-3">Public handle listing only; audience and partnerships not verified</td><td class="p-3 text-sky-300">Secondary source</td><td class="p-3"><a class="text-[#d4a359] underline" href="https://www.24vids.com/channel/jamminlu" target="_blank" rel="noopener noreferrer">Open source</a></td></tr></tbody></table></div><p class="text-xs text-slate-400 mt-4">Pending: live audience counts, exact handle matching, corporate ownership, DNS/RDAP/ASN observations, sponsorship payments and original event evidence. Missing data is not a negative finding.</p></div></section>
@@ -101,9 +116,9 @@
             <div class="bg-[#111622] rounded-md p-6 border border-slate-800/80">
                 <div class="max-w-4xl">
                     <span class="text-xs font-mono-code uppercase tracking-wider text-[#d4a359]">Section 01 &bull; Executive Consolidation</span>
-                    <h2 class="text-xl font-bold text-slate-100 mt-1 mb-2 font-heading">Unified Media &amp; Creator Ecosystem Overview</h2>
+                    <h2 class="text-xl font-bold text-slate-100 mt-1 mb-2 font-heading">What this archive covers</h2>
                     <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                        This consolidated registry merges two datasets mapping <strong>19 total digital records</strong> across the conservative and "America First" media landscape: <strong>13 established public figure web domains</strong> (sovereign portals, enterprise networks, newsletters, and dual profiles) and <strong>6 queried TikTok handles</strong> audited across X, YouTube, Rumble, Twitch, legal dockets, and real-world events (2024–November 2026).
+                        The archive combines <strong>13 website records</strong> and <strong>six queried TikTok handles</strong> associated with the conservative and “America First” media landscape. The original research also looked for related accounts, legal records and events from 2024 through November 2026. A record can overlap with another record; the total is not a count of unique people.
                     </p>
                 </div>
 
@@ -167,16 +182,17 @@
             <div class="border-b border-slate-800 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
                     <span class="text-xs font-mono-code uppercase tracking-wider text-[#d4a359]">Section 02 &bull; Established Web Architecture</span>
-                    <h2 class="text-xl font-bold text-slate-100 font-heading mt-0.5">Public Figure Domain Directory (13 Records)</h2>
+                    <h2 class="text-xl font-bold text-slate-100 font-heading mt-0.5">Websites in the archive</h2>
                 </div>
-                <p class="text-slate-400 text-xs">Click any card to inspect full architectural notes and monetization details.</p>
+                <p class="text-slate-400 text-xs">Search 13 records and select a card to read the original notes.</p>
             </div>
+            <p class="section-note">These are historical research notes, not proof of current ownership, revenue or relationships. Check the evidence register for observations with sources.</p>
 
             <!-- Search & Filters -->
             <div class="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center bg-[#111622] p-3 rounded-md border border-slate-800">
                 <div class="relative flex-grow max-w-md">
-                    <input type="text" id="domain-search" placeholder="Search name, domain URL, or focus..." class="w-full pl-3 pr-8 py-2 text-xs bg-[#0b0f17] text-slate-100 placeholder-slate-500 border border-slate-700/80 rounded-sm focus:outline-none focus:border-[#d4a359] font-mono-code">
-                    <button id="clear-domain-search" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-200 hidden text-xs font-bold">&#10005;</button>
+                    <input type="text" id="domain-search" aria-label="Search website records" placeholder="Search name, website, or topic..." class="w-full pl-3 pr-8 py-2 text-xs bg-[#0b0f17] text-slate-100 placeholder-slate-500 border border-slate-700/80 rounded-sm focus:outline-none focus:border-[#d4a359] font-mono-code">
+                    <button id="clear-domain-search" aria-label="Clear website search" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-200 hidden text-xs font-bold">&#10005;</button>
                 </div>
                 <div class="flex flex-wrap gap-1.5 text-xs" id="domain-filters">
                     <button data-filter="all" class="domain-filter-btn px-3 py-1.5 rounded-sm font-medium bg-[#d4a359] text-slate-950 font-mono-code text-[11px] uppercase">All (13)</button>
@@ -198,9 +214,10 @@
         <section id="tiktok-audit" class="scroll-mt-32 space-y-6">
             <div class="border-b border-slate-800 pb-3">
                 <span class="text-xs font-mono-code uppercase tracking-wider text-sky-400">Section 03 &bull; Investigative OSINT Audit</span>
-                <h2 class="text-xl font-bold text-slate-100 font-heading mt-0.5">Cross-Platform TikTok Creator Audit (6 Queried Handles)</h2>
-                <p class="text-slate-400 text-xs mt-1">Four handles resolve into a previously grouped commentary accounts; one aligns with a probable spelling variant (<span class="font-mono-code text-amber-300">texusoftrump</span> &rarr; <span class="font-mono-code text-slate-200">texasfortrump</span>); one (<span class="font-mono-code text-rose-300">penny lanee</span>) is an unlinked name-collision outlier.</p>
+                <h2 class="text-xl font-bold text-slate-100 font-heading mt-0.5">Creator accounts examined</h2>
+                <p class="text-slate-400 text-sm mt-1">The original research grouped four handles as commentary accounts. It identified <span class="font-mono-code text-amber-300">texusoftrump</span> as a possible spelling variant of <span class="font-mono-code text-slate-200">texasfortrump</span>; <span class="font-mono-code text-rose-300">penny lanee</span> remains an unlinked name match. These identifications need further verification.</p>
             </div>
+            <p class="section-note">Select a name below the table to read that account's original profile. Audience numbers and other unsourced details are historical leads, not current measurements.</p>
 
             <!-- Roster Table -->
             <div class="bg-[#111622] rounded-md border border-slate-800 overflow-x-auto">
@@ -241,8 +258,8 @@
                     </div>
                 </div>
                 <div class="bg-[#111622] p-5 rounded-md border border-slate-800">
-                    <h3 class="text-sm font-bold text-slate-100 font-heading">Joe Redden: Media Kit Claims vs. Tracked Audit</h3>
-                    <p class="text-slate-400 text-xs mb-4">Comparing 2026 self-reported marketing copy against third-party platform snapshots.</p>
+                    <h3 class="text-sm font-bold text-slate-100 font-heading">Joe Redden: historical audience estimates</h3>
+                    <p class="text-slate-400 text-xs mb-4">The original comparison includes self-reported media-kit claims and previously supplied platform snapshots. Neither has been independently reverified here.</p>
                     <div class="chart-container">
                         <canvas id="reddenAuditChart"></canvas>
                     </div>
@@ -254,16 +271,17 @@
         <section id="network" class="scroll-mt-32 space-y-6">
             <div class="border-b border-slate-800 pb-3">
                 <span class="text-xs font-mono-code uppercase tracking-wider text-emerald-400">Section 04 &bull; Social Graph &amp; Narrative Sync</span>
-                <h2 class="text-xl font-bold text-slate-100 font-heading mt-0.5">Inter-Creator Bridges &amp; 2025–2026 Thematic Convergence</h2>
+                <h2 class="text-xl font-bold text-slate-100 font-heading mt-0.5">Possible connections and shared topics</h2>
             </div>
+            <p class="section-note">The diagram and topic scores visualize the original researcher's proposed connections and interpretations. They are leads for further checking, not evidence of a coordinated network.</p>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Interactive Canvas Topology -->
                 <div class="lg:col-span-7 bg-[#111622] rounded-md border border-slate-800 p-5 flex flex-col justify-between">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div>
-                            <h3 class="text-sm font-bold text-slate-100 font-heading">Interactive Ecosystem Bridge Topology</h3>
-                            <p class="text-xs text-slate-400">Click any node to inspect proposed cross-creator links and intermediaries.</p>
+                            <h3 class="text-sm font-bold text-slate-100 font-heading">Explore the proposed connections</h3>
+                            <p class="text-xs text-slate-400">Select a person in the diagram to read the original research notes.</p>
                         </div>
                         <div class="flex flex-wrap gap-2 text-[10px] font-mono-code">
                             <span class="text-sky-400">&#9679; TikTok Core</span>
@@ -310,7 +328,7 @@
             <div class="border-b border-slate-800 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
                     <span class="text-xs font-mono-code uppercase tracking-wider text-rose-400">Section 05 &bull; Timeline &amp; Methodology</span>
-                    <h2 class="text-xl font-bold text-slate-100 font-heading mt-0.5">Historical Research Timeline (2024–Nov 2026) &amp; Guardrails</h2>
+                    <h2 class="text-xl font-bold text-slate-100 font-heading mt-0.5">Historical timeline and research limits</h2>
                 </div>
                 <div class="flex flex-wrap gap-1.5 font-mono-code text-[11px]" id="timeline-filters">
                     <button data-tfilter="all" class="tfilter-btn px-2.5 py-1 rounded-sm bg-[#d4a359] text-slate-950 font-bold uppercase">All</button>
@@ -320,6 +338,7 @@
                 </div>
             </div>
 
+            <p class="section-note">The timeline preserves historical research leads from 2024 to November 2026. Check the evidence register before treating an entry as verified.</p>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Timeline -->
                 <div class="lg:col-span-7 bg-[#111622] rounded-md border border-slate-800 p-6">
