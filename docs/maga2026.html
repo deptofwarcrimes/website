@@ -60,6 +60,7 @@ header{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(2
 header .stars{grid-column:1/-1;letter-spacing:.25em;font-size:12px}header h1{margin:0}header .subtitle{margin:0;color:#c1cadc;font-size:14px}
 .toolbar{padding:16px;background:#11192a;border:1px solid var(--stroke);border-radius:12px}.search{flex:1;width:auto}.profile{text-align:left}.name{justify-content:flex-start}.zoomhint{justify-content:flex-start}
 .occupation{margin:10px 0 0;color:#d3dbea;font-size:12px;line-height:1.45}.occupation small{display:block;color:var(--muted);margin-bottom:3px}.occupation a,.modal-source a{color:var(--accent);text-underline-offset:2px}.modal-source{margin:0;padding:0 20px 8px;font-size:12px;color:var(--muted)}
+.arrest-record{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--stroke);color:#d3dbea;font-size:12px;line-height:1.45}.arrest-record strong{display:block;color:var(--muted);font-size:11px}.arrest-record a{color:var(--accent);text-underline-offset:2px}
 @media(max-width:640px){header{grid-template-columns:1fr;gap:12px}.toolbar{padding:12px}.search{flex:auto;width:100%}}
 </style>
 </head>
@@ -175,6 +176,15 @@ const OCCUPATION_SOURCES={
   "Megyn Kelly":"https://www.nationalreview.com/corner/trump-vs-the-influencers",
   "Alex Jones":"https://www.prnewswire.com/news-releases/alex-jones-returns-to-former-infowars-studio-302888367.html"
 };
+// Each item documents a specific reported arrest, not a complete criminal history.
+const ARREST_RECORDS={
+  "Donald Trump Jr.":{text:"2001: Arrested in New Orleans for public drunkenness, according to the Los Angeles Times. The outcome has not been verified here.",sources:[{label:"Los Angeles Times",url:"https://www.latimes.com/nation/la-na-pol-trump-jr-profile-20170712-story.html"}]},
+  "Laura Loomer":{text:"2017: Arrested after interrupting a New York theater performance and charged with criminal trespass and disorderly conduct. The case outcome has not been verified here.",sources:[{label:"CBS News",url:"https://www.cbsnews.com/news/pro-trump-protesters-rush-the-stage-at-nycs-julius-caesar-1-arrested/"},{label:"The New Yorker",url:"https://www.newyorker.com/news/news-desk/behind-the-scenes-with-the-right-wing-activist-who-crashed-julius-caesar-laura-loomer"}]},
+  "Steve Bannon":{text:"2020: Arrested on federal charges connected to the We Build the Wall fundraiser; Trump pardoned him in that federal case. In a separate New York state case, Bannon pleaded guilty to a scheme-to-defraud charge in 2025.",sources:[{label:"Reuters",url:"https://www.investing.com/news/economy-news/steve-bannon-to-plead-guilty-in-border-wall-funding-case-3862233"},{label:"New York plea agreement",url:"https://manhattanda.org/wp-content/uploads/2025/02/Bannon-Plea-Agreement.pdf"}]},
+  "Roger Stone":{text:"2019: Arrested and later convicted of obstruction, false statements and witness tampering. Trump commuted his sentence and issued a full pardon in 2020.",sources:[{label:"ABC News",url:"https://abcnews.com/Politics/roger-stone-found-guilty-counts/story?id=67015102"},{label:"DOJ inspector general",url:"https://oig.justice.gov/sites/default/files/reports/24-081.pdf"}]},
+  "Kid Rock":{text:"2007: Arrested after a fight at a Georgia Waffle House. In 2008 he pleaded no contest to simple battery and received probation and a fine.",sources:[{label:"Arrest report",url:"https://www.latimes.com/archives/la-xpm-2007-oct-22-na-kid22-story.html"},{label:"Case outcome",url:"https://www.latimes.com/archives/la-xpm-2008-jul-23-et-quick23.s2-story.html"}]},
+  "Alex Jones":{text:"2020: Arrested in Texas on a DWI allegation. The Travis County attorney's office rejected the charge later that year.",sources:[{label:"Arrest report",url:"https://spectrumnews1.com/wi/madison/ap-top-news/2020/03/10/conspiracy-theorist-alex-jones-arrested-for-dwi-in-texas"},{label:"Case outcome",url:"https://www.washingtonpost.com/national/texas-prosecutors-drop-alex-jones-drunken-driving-charge/2020/09/29/dc0509d8-027f-11eb-b92e-029676f9ebec_story.html"}]}
+};
 const PUBLIC_BREAKS={
   "Candace Owens":{note:"Publicly opposed Trump over the Iran war and his handling of the Epstein files.",source:"Axios · April 14, 2026",url:"https://www.axios.com/2026/04/14/maga-women-media-megaphone"},
   "Tucker Carlson":{note:"Said he would no longer support the Republican Party after breaking with Trump over the Iran war.",source:"Associated Press · June 22, 2026",url:"https://apnews.com/article/2da45ec63516d0cc9f0d2ea1891839d2"},
@@ -219,7 +229,11 @@ function render(){
     const occupationLabel=document.createElement('small');occupationLabel.textContent=OCCUPATION_SOURCES[p.name]?'Occupation · checked December 2026':'Occupation · earlier description, not reverified';
     occupation.append(occupationLabel,document.createTextNode(KNOWN_FOR[p.name]||'Not yet verified.'));
     if(OCCUPATION_SOURCES[p.name]){const link=document.createElement('a');link.href=OCCUPATION_SOURCES[p.name];link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Source ↗';occupation.append(link);}
-    card.append(name,toggle,occupation);
+    const arrest=document.createElement('p');arrest.className='arrest-record';const arrestLabel=document.createElement('strong');arrestLabel.textContent='Prior arrest reporting';arrest.append(arrestLabel);
+    const arrestRecord=ARREST_RECORDS[p.name];
+    if(arrestRecord){arrest.append(document.createTextNode(arrestRecord.text+' '));for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';arrest.append(link,document.createTextNode(' '));}}
+    else{arrest.append('Not yet researched. This does not mean an arrest record exists or does not exist.');}
+    card.append(name,toggle,occupation,arrest);
     frag.appendChild(card);
   }
   gallery.appendChild(frag);
