@@ -105,6 +105,8 @@ body.intro-active{overflow:hidden}
 /* Editorial hierarchy shared with the homepage; the data displays retain their own colors. */
 :root{--bg:#10232d;--panel:#162e37;--panel2:#10252e;--line:#3b5c5b;--muted:#a7beb8;--white:#f4f4ea;--gold:#e3b77b;--teal:#9fd0c3}
 body{background:#10232d;color:var(--white)}.top{background:#10232d;border-color:#45615f}.top h1{font-weight:700}.hero{padding:48px 0 30px}.hero h2{font:400 clamp(34px,4.4vw,60px)/1.12 Georgia,serif;letter-spacing:-.045em;max-width:900px}.hero h2 span{color:#9fd0c3}.hero p{font-size:15px;line-height:1.7;max-width:770px;color:#c2d3cd}.eyebrow,.section-id{color:#9fd0c3}.bulletin{background:#18343b;border-color:#45615f;box-shadow:none}.bulletin-head,.bulletin-item{border-color:#45615f}.bulletin-badge{color:#bed0c9}.bulletin-item p{color:#c1d0cb}.bulletin-item h3{color:#f4f4ea}.bulletin-number{color:#9fd0c3}.panel,.stat{background:linear-gradient(145deg,#1a353d,#122a34);border-color:#3b5c5b;box-shadow:none}.panel-head p{color:#b5c9c2}.briefing-key{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:0 0 20px;border:1px solid #45615f;background:#45615f}.briefing-key div{background:#152d35;padding:14px 18px;color:#c3d3cc;font-size:12px;line-height:1.55}.briefing-key strong{display:block;color:#9fd0c3;font:700 10px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}.briefing-key div+div strong{color:#e3b77b}.briefing-key a{color:#b9e8dc;text-underline-offset:3px}.chart-guide{margin:0 20px 15px;padding:11px 14px;border-left:2px solid #9fd0c3;background:#102930;color:#c7d9d1;font-size:12px;line-height:1.55}.chart-guide strong{color:#edf5eb}.top-right .btn.ghost{border-color:#668b82;color:#e5f3ea}.top-right .btn.ghost:hover{background:#264b48}@media(max-width:650px){.hero{padding:32px 0 24px}.briefing-key{grid-template-columns:1fr}.briefing-key div{padding:12px 14px}.chart-guide{margin:0 12px 12px}}
+/* Decorative WebGPU water sits behind the existing schematic map. */
+.ocean-water{position:absolute;inset:0;width:100%;height:100%;min-width:780px;pointer-events:none}.map-canvas{position:relative}
 </style>
 </head>
 <body>
@@ -352,7 +354,7 @@ chart.addEventListener('click',e=>{const r=chart.getBoundingClientRect();const x
 // Deliberately schematic geography with relative oil markers, not individual ships or GPS locations.
 const map=el('straitMap'),mctx=map.getContext('2d');
 function roundBox(ctx,x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function drawMapStatic(){const ctx=mctx;ctx.clearRect(0,0,1120,350);let g=ctx.createLinearGradient(0,0,0,350);g.addColorStop(0,'#092333');g.addColorStop(.5,'#10354a');g.addColorStop(1,'#0d2c3e');ctx.fillStyle=g;ctx.fillRect(0,0,1120,350);
+function drawMapStatic(){const ctx=mctx;ctx.clearRect(0,0,1120,350);let g=ctx.createLinearGradient(0,0,0,350);g.addColorStop(0,'#092333');g.addColorStop(.5,'#10354a');g.addColorStop(1,'#0d2c3e');if(!map.closest('.map-clip').classList.contains('ocean-active')){ctx.fillStyle=g;ctx.fillRect(0,0,1120,350);}
  ctx.strokeStyle='#5b90a017';for(let x=0;x<1130;x+=46){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,350);ctx.stroke()}for(let y=0;y<350;y+=39){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1120,y);ctx.stroke()}
  // Iran coastline / north side of the waterway
  ctx.fillStyle='#1d3848';ctx.strokeStyle='#527082';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(1120,0);ctx.lineTo(1120,129);ctx.bezierCurveTo(960,115,800,140,730,122);ctx.bezierCurveTo(651,92,597,84,542,105);ctx.bezierCurveTo(420,132,390,130,287,110);ctx.bezierCurveTo(195,93,125,129,0,112);ctx.closePath();ctx.fill();ctx.stroke();
@@ -489,5 +491,6 @@ displayMarkerCount=targetMarkerCount;
 requestAnimationFrame(tick);
 // Start with a still, readable report; playback remains available on request.
 </script>
+<script type="module" src="./ocean-preview/ocean.js"></script>
 </body>
 </html>
