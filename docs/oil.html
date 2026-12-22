@@ -91,6 +91,16 @@ body.intro-active{overflow:hidden}
 @media(max-width:500px){.intro-hud-top{padding:19px}.intro-brand{letter-spacing:1px;font-size:10px}.intro-utility>span{display:none}.intro-main{padding:0 22px;align-items:center}.intro-copy{height:390px}.intro-kicker{font-size:10px;letter-spacing:1.2px;margin-bottom:17px}.intro-copy h2{font-size:clamp(40px,10.5vw,58px);line-height:1.07;margin-bottom:17px}.intro-copy p{font-size:14px;line-height:1.55}.intro-readout{margin-top:20px}.intro-bottom{padding:10px 19px 22px}.intro-footer-line{align-items:flex-start;flex-direction:column;gap:13px}.intro-enter{width:100%}.intro-scenes-labels{font-size:8px}.intro-scenes-labels span{letter-spacing:0;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.intro-overlay,.intro-slide,.intro-ship,.intro-progress-step::after{transition:none!important}.intro-map,.intro-radar{animation:none!important}}
 
+/* Keep the essential crossing data visible; let readers open supporting detail. */
+.simple-details{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:#0e2030;overflow:hidden}
+.simple-details>summary{padding:17px 20px;cursor:pointer;font-weight:750;color:#e2eef5}
+.simple-details>summary:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.simple-details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:15px}
+.simple-details>.panel,.simple-details>.middle-grid{margin:0 14px 14px}
+.simple-details>.note{margin:0 14px 14px}
+.top-right #replayIntro,.hero .status{display:none}
+.hero{padding:27px 0 22px}.hero h2{font-size:clamp(26px,3vw,38px)}
+@media(max-width:650px){.simple-details>summary{padding:15px}.simple-details>.panel,.simple-details>.middle-grid{margin:0 8px 10px}}
 </style>
 </head>
 <body>
@@ -146,7 +156,7 @@ body.intro-active{overflow:hidden}
 
 <header class="top"><div class="shell top-inner"><div><div class="eyebrow"><span class="orb"></span>ENERGY FLOW INTELLIGENCE / 2026</div><h1>STRAIT OF HORMUZ <span style="color:#87aabe;font-weight:450">/ Vessels & Oil Flow</span></h1></div><div class="top-right"><button type="button" id="replayIntro" class="btn ghost" style="white-space:nowrap">▶ Replay intro</button><span class="tag">01 FEB — 30 NOV 2026</span><span class="tag gold">PORTWATCH AIS + LLOYD’S + PUBLISHED FLOW</span></div></div></header>
 <main class="shell">
-<section class="hero"><div><div class="eyebrow">45 WEEKLY WINDOWS • AUTO-LOOP REPLAY • SOURCE CHECKED 20 DEC 2026</div><h2>See the ships, then <span>the best published oil estimate.</span></h2><p>Follow visible ship passages across the 2026 crisis. PortWatch AIS and Lloyd’s List track different vessel populations and methods; the chart displays them separately. Oil-flow figures are published period estimates, never calculated from ship counts.</p></div><div class="status"><strong>DATA TRANSPARENCY</strong>PortWatch, Lloyd’s List and oil-flow estimates use distinct methods. <b>Missing vessel counts or oil rates are not zeros.</b> This is a historical replay, not a live vessel feed.</div></section>
+<section class="hero"><div><div class="eyebrow">FEBRUARY–NOVEMBER 2026 · CHECKED 20 DEC 2026</div><h2>Oil and ships through <span>the Strait of Hormuz.</span></h2><p>Choose a week to explore reported vessel crossings and published oil-flow estimates. Ship counts are not oil volumes; missing data does not mean zero.</p></div></section>
 <section class="bulletin" aria-label="Latest published reporting"><div class="bulletin-head"><span class="section-id">LATEST / SOURCE CHECKED 20 DEC 2026</span><span class="bulletin-badge">Historical reporting • not live telemetry</span></div><div class="bulletin-grid"><article class="bulletin-item"><div class="bulletin-number">11.8 <small>mb/d</small></div><h3>Oil through Hormuz, November 2026</h3><p>IEA’s published November flow estimate. It is a monthly average, not a weekly measurement, and is shown only across November—not inferred from vessel counts. EIA’s 8 December release still ends its Hormuz table with 3Q 2026; it does not add an October throughput estimate.</p><a href="https://www.iea.org/reports/oil-market-report-december-2026" target="_blank" rel="noopener noreferrer">IEA · 11 Dec 2026 Oil Market Report</a> <a href="https://www.eia.gov/outlooks/steo/report/energysecurity/article.php" target="_blank" rel="noopener noreferrer">EIA · 8 Dec 2026 release, published Q1–Q3 data table</a></article><article class="bulletin-item"><div class="bulletin-number">113 <small>transits</small></div><h3>16–22 November / Lloyd’s List</h3><p>Lloyd’s List’s preliminary weekly count of non-Iranian-linked cargo vessel transits: 113 total, including 75 tanker-and-gas-carrier transits (61 eastbound and 52 westbound among all tracked cargo vessels). Its method differs from PortWatch AIS; the 2–8 November week remains blank because this brief does not provide a count for it. Lloyd’s says its Hormuz briefs are paused for the holiday period and will return in the new year.</p><a href="https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026" target="_blank" rel="noopener noreferrer">Lloyd’s List · 3 Dec 2026 preliminary weekly counts and publication schedule</a></article><article class="bulletin-item"><div class="bulletin-number">17.1 <small>mb/d</small></div><h3>October Gulf exports / all routes</h3><p>Preliminary Vortexa figure excluding LPG and Iran. <b>Not a Hormuz-only throughput estimate</b>; includes bypass routes.</p><a href="https://www.reuters.com/business/energy/gulf-oil-flows-dip-october-post-iran-war-high-data-shows-2026-11-03/" target="_blank" rel="noopener noreferrer">Reuters · 3 Nov 2026</a></article></div></section>
 <div class="note">Additional published context: Reuters reported Kpler data showing crude flows through Hormuz averaging around 10 mb/d since September 2026, as of its 15 December report. This crude-only period estimate is distinct from the IEA monthly oil figure. <a href="https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/15/business-20261215-1-1797284655.pdf#page=2" target="_blank" rel="noopener noreferrer">Reuters via Gulf Times · 15 Dec 2026</a> Separately, Global Oil Shock reports IMF PortWatch recorded one AIS-visible transit on 13 December, including zero tankers; its seven-day average was 3.7 transits per day. AIS observations do not measure oil volume. <a href="https://globaloilshock.com/en/data/strait-of-hormuz-ship-transits/" target="_blank" rel="noopener noreferrer">Global Oil Shock · 17 Dec 2026</a></div>
 <section class="stats" aria-label="Selected week statistics"><div class="stat"><label>Published oil-flow estimate</label><div class="value" id="statRate">—</div><div class="sub" id="statRateSub">No matching published period</div></div><div class="stat"><label>Derived volume for this window</label><div class="value" id="statVolume">—</div><div class="sub" id="statVolumeSub">Only when a period estimate exists</div></div><div class="stat"><label>Vs 2025 reference</label><div class="value" id="statGap">—</div><div class="sub" id="statGapSub">Compared with 20.0 mb/d (IEA)</div></div><div class="stat"><label id="passageStatLabel">Reported vessel passages</label><div class="value" id="statAis">—</div><div class="sub" id="statAisSub">AIS and verified-tracking counts are not interchangeable</div></div></section>
@@ -448,12 +458,27 @@ el('enterReplay').addEventListener('click',endIntro);
 el('replayIntro').addEventListener('click',()=>{if(introReduced()){stop();setWeek(0,{follow:true});}else startIntro();});
 introRoot.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();endIntro();}});
 
+// Keep supporting material available without crowding the crossing timeline.
+function collapseSection(node,label){
+ const details=document.createElement('details');details.className='simple-details';
+ const summary=document.createElement('summary');summary.textContent=label;
+ node.before(details);details.append(summary,node);return details;
+}
+const main=document.querySelector('main');
+const context=main.querySelector(':scope > .note');
+collapseSection(context,'More recent reporting');
+const timeline=document.getElementById('timeline-heading').closest('section');
+timeline.querySelector('.panel-head p').textContent='Choose a week with the slider, buttons, or timeline. Press play to animate.';
+timeline.after(document.querySelector('.stats'));
+collapseSection(document.querySelector('.middle-grid'),'Map and selected-week details');
+collapseSection(document.getElementById('routes-heading').closest('section'),'Alternative routes');
+collapseSection(document.getElementById('table-heading').closest('section'),'Full weekly data and CSV export');
+collapseSection(document.getElementById('source-heading').closest('section'),'Sources and methods');
 window.addEventListener('resize',()=>renderChart());
-buildTimeline();rows();setWeek(0,{follow:true});
+buildTimeline();rows();setWeek(weeks.findIndex(w=>iso(w.start)==='2026-11-16'),{follow:true});
 displayMarkerCount=targetMarkerCount;
 requestAnimationFrame(tick);
-// Play cinematic introduction once on load, then begin the looping weekly history.
-if(!introReduced())startIntro();
+// Start with a still, readable report; playback remains available on request.
 </script>
 </body>
 </html>
