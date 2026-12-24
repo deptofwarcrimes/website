@@ -225,6 +225,13 @@ function render(){
     if(publicBreak){toggle.classList.add('is-public-break');toggle.title='Documented public break with Trump or the MAGA coalition';}
     const img=document.createElement('img');img.className='portrait';img.src=p.image;img.alt='Portrait of '+p.name;img.loading=i<12?'eager':'lazy';img.decoding='async';
     toggle.append(img);toggle.addEventListener('click',()=>{lastClicked=toggle;openAt(i)});
+    if(publicBreak){
+      const bio=document.createElement('p');bio.className='occupation';
+      const label=document.createElement('small');label.textContent='Public break with Trump';
+      const link=document.createElement('a');link.href=publicBreak.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Source ↗';
+      bio.append(label,document.createTextNode(publicBreak.note),link);
+      card.append(name,toggle,bio);
+    }else{
     const occupation=document.createElement('p');occupation.className='occupation';
     const occupationLabel=document.createElement('small');occupationLabel.textContent=OCCUPATION_SOURCES[p.name]?'Occupation · checked December 2026':'Occupation · earlier description, not reverified';
     occupation.append(occupationLabel,document.createTextNode(KNOWN_FOR[p.name]||'Not yet verified.'));
@@ -234,6 +241,7 @@ function render(){
     if(arrestRecord){arrest.append(document.createTextNode(arrestRecord.text+' '));for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';arrest.append(link,document.createTextNode(' '));}}
     else{arrest.append('Not yet researched. This does not mean an arrest record exists or does not exist.');}
     card.append(name,toggle,occupation,arrest);
+    }
     frag.appendChild(card);
   }
   gallery.appendChild(frag);
@@ -246,9 +254,11 @@ function updateModal(){
   modalTitle.textContent=person.name;modalImg.src=person.image;modalImg.alt='Enlarged portrait of '+person.name;
   position.textContent=(activeIndex+1)+' / '+visible.length;
   modalSource.replaceChildren();
-  if(OCCUPATION_SOURCES[person.name]){modalSource.append('Occupation checked December 2026 · ');const link=document.createElement('a');link.href=OCCUPATION_SOURCES[person.name];link.target='_blank';link.rel='noopener noreferrer';link.textContent='View source ↗';modalSource.append(link);}else{modalSource.textContent='Occupation is an earlier description and has not been reverified.';}
+  const publicBreak=PUBLIC_BREAKS[person.name];
+  if(publicBreak){const link=document.createElement('a');link.href=publicBreak.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=publicBreak.source+' ↗';modalSource.append(link);}
+  else if(OCCUPATION_SOURCES[person.name]){modalSource.append('Occupation checked December 2026 · ');const link=document.createElement('a');link.href=OCCUPATION_SOURCES[person.name];link.target='_blank';link.rel='noopener noreferrer';link.textContent='View source ↗';modalSource.append(link);}else{modalSource.textContent='Occupation is an earlier description and has not been reverified.';}
   clearTimeout(terminalTimer);
-  const record='NAME: '+person.name.toUpperCase()+'\nOCCUPATION: '+(KNOWN_FOR[person.name]||'TBD').toUpperCase()+'\nKNOWN FOR: '+(TERMINAL_KNOWN_FOR[person.name]||'TBD');
+  const record=publicBreak ? publicBreak.note : 'NAME: '+person.name.toUpperCase()+'\nOCCUPATION: '+(KNOWN_FOR[person.name]||'TBD').toUpperCase()+'\nKNOWN FOR: '+(TERMINAL_KNOWN_FOR[person.name]||'TBD');
   terminalOutput.textContent='';terminalOutput.classList.add('typing');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){terminalOutput.textContent=record;terminalOutput.classList.remove('typing');return;}
   let cursor=0;const type=()=>{terminalOutput.textContent=record.slice(0,cursor++);if(cursor<=record.length)terminalTimer=setTimeout(type,TERMINAL_CHAR_MS);else terminalOutput.classList.remove('typing');};type();
