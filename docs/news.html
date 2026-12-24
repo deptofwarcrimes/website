@@ -694,12 +694,12 @@ body{background:#e7e4d8;color:#142c32;font-family:'DM Sans',system-ui,sans-serif
     </div>
     <div class="social-toolbar"><div class="social-toolbar-text"><span class="social-beacon" aria-hidden="true">●</span> 07 NETWORK RECEIVERS / US WHERE AVAILABLE</div><button class="social-refresh" id="social-refresh" type="button">↻ REFRESH LIVE SOURCES</button></div>
     <div class="social-list" id="social-platform-list" aria-live="polite" aria-busy="true"></div>
-    <div class="social-bottom"><div><strong>HOW TO READ:</strong> <strong>LIVE</strong> means a public endpoint was reached. <strong>NOV 15 SNAPSHOT</strong> is source-checked editorial data embedded in this HTML, not an automatically updating feed. Reddit is based on popular posts; YouTube is based on video rankings; Mastodon covers one server. <strong>Not every platform publishes global, public trending topics.</strong></div><div class="social-utc" id="social-updated">AUTOMATIC REFRESH · 10 MIN</div></div>
+    <div class="social-bottom"><div><strong>HOW TO READ:</strong> <strong>LIVE</strong> means your browser reached a public endpoint. <strong>SNAPSHOT</strong> is collected by the hourly updater and timestamped. YouTube ranks videos by views per hour; Reddit covers popular posts; Mastodon covers one server. <strong>Not every platform publishes a public trends feed.</strong></div><div class="social-utc" id="social-updated">AUTOMATIC REFRESH · 10 MIN</div></div>
   </div></div>
 </section>
 
 </main>
-<footer><div><b>Source transparency:</b> Headlines are links to Google News RSS search results. The social list uses public Bluesky, Mastodon and Reddit endpoints when accessible, plus clearly dated, cited snapshots for X, TikTok and YouTube. Instagram links to personalized Explore. These are platform-specific signals, not a unified cross-platform ranking.</div><div class="foot-key">NAVIGATE <kbd>←</kbd><kbd>→</kbd> <span aria-hidden="true">·</span> TAP ANY STORY</div></footer>
+<footer><div><b>Source transparency:</b> Headlines link to Google News RSS results. Social signals use public feeds and timestamped snapshots from the linked sources. Instagram Explore is personalized. These are platform-specific signals, not a unified cross-platform ranking.</div><div class="foot-key">NAVIGATE <kbd>←</kbd><kbd>→</kbd> <span aria-hidden="true">·</span> TAP ANY STORY</div></footer>
 </div>
 <template id="removed-neon-dial-intro-script">
 (()=>{'use strict';const intro=document.getElementById('neon-dial-intro'),status=document.getElementById('dial-status'),detail=document.getElementById('dial-detail'),progress=document.getElementById('dial-progress'),enter=document.getElementById('dial-enter'),skip=document.getElementById('dial-skip'),windowEl=document.querySelector('.dial-window'),crawlLines=[...document.querySelectorAll('.dial-crawl-text p')];const steps=[['Initializing secure connection','SYNCING PUBLIC RECORDS...',16],['Dialing independent sources','ESTABLISHING UPLINK...',40],['Verifying archive signal','SOURCE LINKS CONFIRMED...',70],['Loading the American brief','SIGNAL READY.',100]],reduced=matchMedia('(prefers-reduced-motion: reduce)');const ticks=Array.from({length:20},()=>{const tick=document.createElement('i');progress.append(tick);return tick}),messages=crawlLines.map(line=>line.textContent.trim());let timer,crawlTimer,showingCrawl=false;crawlLines.forEach(line=>line.textContent='');function leave(){if(!intro||intro.classList.contains('is-leaving'))return;clearTimeout(timer);clearTimeout(crawlTimer);intro.classList.add('is-leaving');setTimeout(()=>intro.hidden=true,500);document.querySelector('#story-link')?.focus({preventScroll:true})}function renderStep(index){const [label,copy,value]=steps[index];status.textContent=label;detail.textContent=copy;progress.setAttribute('aria-valuenow',String(value));ticks.forEach((tick,i)=>tick.classList.toggle('on',i<Math.round(value/5)));if(index===steps.length-1){document.getElementById('dial-bar-title').textContent='DWC Network — Connected';enter.disabled=false}}function showStep(index){renderStep(index);if(index===steps.length-1){enter.focus();return}timer=setTimeout(()=>showStep(index+1),900)}function typeLine(lineIndex,charIndex=0){const line=crawlLines[lineIndex],message=messages[lineIndex];line.classList.add('typed','typing');line.textContent=message.slice(0,charIndex);if(charIndex<message.length){crawlTimer=setTimeout(()=>typeLine(lineIndex,charIndex+1),24);return}line.classList.remove('typing');crawlTimer=setTimeout(()=>lineIndex<messages.length-1?typeLine(lineIndex+1):leave(),lineIndex<messages.length-1?220:1200)}function showCrawl(){showingCrawl=true;windowEl.classList.add('is-crawl');document.getElementById('dial-bar-title').textContent='DWC Network — Welcome';enter.textContent='OPEN THE BRIEF';enter.focus();if(reduced.matches){crawlLines.forEach((line,index)=>{line.textContent=messages[index];line.classList.add('typed')});crawlTimer=setTimeout(leave,1200)}else typeLine(0)}enter.addEventListener('click',()=>showingCrawl?leave():showCrawl());skip.addEventListener('click',leave);document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!intro.hidden)leave()});if(!reduced.matches)timer=setTimeout(()=>showStep(0),400);else renderStep(steps.length-1)})();
@@ -747,12 +747,11 @@ document.getElementById('radar-count').textContent=storyCount+' ACTIVE';document
 /* Platform-first social monitor: no synthetic or mislabeled trend data. */
 (()=>{'use strict';
   const el=id=>document.getElementById(id), list=el('social-platform-list'),refresh=el('social-refresh'),led=el('social-led'),status=el('social-sync-status'),updated=el('social-updated');
-  const snapTimestamp=Date.parse('2026-11-15T13:00:00-06:00');
-  const snapFresh=Date.now()>=snapTimestamp-86400000 && Date.now()-snapTimestamp<72*3600000;
+  let snapshots={};
   const platforms=[
-    {id:'x',name:'X / TWITTER',symbol:'𝕏',color:'#c2d7df',context:'UNITED STATES · TRENDING TOPICS',url:'https://x.com/explore',linkText:'X EXPLORE ↗',source:'https://trendingusa.com/x-twitter-trends',sourceLabel:'Independent X trend tracker (Nov 15)',mode:'snapshot',items:['Good Sunday','#GTACOIN','#AskFFT','AO3 IS BACK','#SundayVibes'],search:t=>'https://x.com/search?q='+encodeURIComponent(t)},
-    {id:'tiktok',name:'TIKTOK',symbol:'♪',color:'#e6a5c9',context:'UNITED STATES · 30-DAY HASHTAG CHART',url:'https://ads.tiktok.com/creative/creativeCenter/trends?countryCode=US&period=30',linkText:'CREATIVE CENTER ↗',source:'https://ads.tiktok.com/creative/creativeCenter/trends?countryCode=US&period=30',sourceLabel:'TikTok Creative Center (30-day chart)',mode:'snapshot',items:['#musteatinmycity','#hairtok','#piratetoken'],search:t=>'https://www.tiktok.com/tag/'+encodeURIComponent(t.replace(/^#/,''))},
-    {id:'youtube',name:'YOUTUBE',symbol:'▶',color:'#ff9c84',context:'UNITED STATES · POPULAR VIDEOS',url:'https://www.youtube.com/feed/trending',linkText:'YOUTUBE CHART ↗',source:'https://vidiq.com/youtube-trends/',sourceLabel:'vidIQ U.S. trending chart (Nov 15)',mode:'snapshot',items:['TAF – The Aura Farmer (official song)','Avengers: Doomsday – 3000 Incursions trailer','GEN vs BLG – Worlds 2026 Finals'],search:t=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t)},
+    {id:'x',name:'X / TWITTER',symbol:'𝕏',color:'#c2d7df',context:'UNITED STATES · TRENDING TOPICS',url:'https://x.com/explore',linkText:'X EXPLORE ↗',source:'https://trendingusa.com/x-twitter-trends',sourceLabel:'Trending USA · independent tracker',mode:'snapshot'},
+    {id:'tiktok',name:'TIKTOK',symbol:'♪',color:'#e6a5c9',context:'UNITED STATES · 30-DAY HASHTAG CHART',url:'https://ads.tiktok.com/creative/creativeCenter/trends?countryCode=US&period=30',linkText:'CREATIVE CENTER ↗',source:'https://ads.tiktok.com/creative/creativeCenter/trends?countryCode=US&period=30',sourceLabel:'TikTok Creative Center (30-day chart)',mode:'snapshot'},
+    {id:'youtube',name:'YOUTUBE',symbol:'▶',color:'#ff9c84',context:'UNITED STATES · VIDEOS BY VIEWS PER HOUR',url:'https://vidiq.com/youtube-trends/',linkText:'VIDEO CHART ↗',source:'https://vidiq.com/youtube-trends/',sourceLabel:'vidIQ U.S. views-per-hour chart',mode:'snapshot'},
     {id:'reddit',name:'REDDIT',symbol:'r/',color:'#ffab7f',context:'POPULAR DISCUSSIONS · r/POPULAR',url:'https://www.reddit.com/r/popular/',linkText:'REDDIT POPULAR ↗',source:'https://www.reddit.com/r/popular/',sourceLabel:'Reddit public popular feed',mode:'api'},
     {id:'instagram',name:'INSTAGRAM',symbol:'◎',color:'#e6a0d4',context:'EXPLORE · PERSONALIZED DISCOVERY',url:'https://www.instagram.com/explore/',linkText:'INSTAGRAM EXPLORE ↗',mode:'private'},
     {id:'bluesky',name:'BLUESKY',symbol:'B',color:'#99caff',context:'PUBLIC TRENDING TOPICS',url:'https://bsky.app/',linkText:'BLUESKY ↗',source:'https://api.bsky.app/xrpc/app.bsky.unspecced.getTrendingTopics?limit=8',sourceLabel:'Bluesky public discovery API',mode:'api'},
@@ -762,7 +761,8 @@ document.getElementById('radar-count').textContent=storyCount+' ACTIVE';document
   let updatedAt=null,requestNo=0;
   function node(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e}
   function link(url,cls,text){const a=node('a',cls,text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-  function topicsFor(p){if(p.mode==='snapshot')return snapFresh?p.items.map((name,i)=>({title:name,url:p.search(name),rank:i+1})):[];return stores[p.id]||[]}
+  function snapshotFor(id){const s=snapshots[id],time=Date.parse(s?.updated);return s&&Array.isArray(s.items)&&Number.isFinite(time)&&Date.now()-time>=-300000&&Date.now()-time<6*3600000?s:null}
+  function topicsFor(p){if(p.mode==='snapshot')return snapshotFor(p.id)?.items||[];return health[p.id]==='ok'?stores[p.id]||[]:snapshotFor(p.id)?.items||[]}
   function render(){
     const frag=document.createDocumentFragment();
     platforms.forEach(p=>{
@@ -772,14 +772,17 @@ document.getElementById('radar-count').textContent=storyCount+' ACTIVE';document
       const body=node('div','platform-row-body'),state=node('div','platform-status'),dot=node('i'),info=node('span');state.append(dot,info);body.append(state);
       const data=topicsFor(p);
       if(p.mode==='snapshot'){
-        info.textContent=snapFresh?'VERIFIED SNAPSHOT · NOV 15, 2026':'NOV 15 SNAPSHOT EXPIRED · OPEN SOURCE';
-        if(!snapFresh)body.append(node('p','platform-message','The dated examples have expired. Open this network’s trend page for current topics.'));
+        const snapshot=snapshotFor(p.id);
+        info.textContent=snapshot?'HOURLY SNAPSHOT · '+new Date(snapshot.updated).toLocaleString():'FEED UNAVAILABLE · OPEN SOURCE';
+        if(!snapshot)body.append(node('p','platform-message','No current public snapshot is available. Open the source for current topics.'));
       }else if(p.mode==='private'){
         state.classList.add('is-error');info.textContent='PERSONALIZED · NO GLOBAL PUBLIC TOPIC FEED';
         body.append(node('p','platform-message','Instagram Explore is personalized. A reliable, public list of global trending topics is not available without an authorized data source.'));
       }else if(health[p.id]==='ok'){
         state.classList.add('is-live');info.textContent='LIVE PUBLIC FEED · LAST FETCH SUCCESSFUL';
         if(!data.length)body.append(node('p','platform-message','The public feed returned no topics. Visit the platform for more.'));
+      }else if(snapshotFor(p.id)){
+        info.textContent='HOURLY SNAPSHOT · '+new Date(snapshotFor(p.id).updated).toLocaleString();
       }else if(health[p.id]==='pending'){
         info.textContent='LOADING PUBLIC TOPICS…';
         if(!data.length)body.append(node('p','platform-message','Checking this network’s publicly available topics…'));
@@ -796,13 +799,15 @@ document.getElementById('radar-count').textContent=storyCount+' ACTIVE';document
     list.replaceChildren(frag);list.setAttribute('aria-busy','false');
     const live=Object.values(health).filter(v=>v==='ok').length,pending=Object.values(health).includes('pending');
     led.className='social-led'+(live?' ok':pending?'':' off');
-    status.textContent=pending?'CHECKING LIVE SOURCES':live+' / 3 PUBLIC FEEDS ONLINE';
+    const cached=platforms.filter(p=>p.mode!=='private'&&health[p.id]!=='ok'&&snapshotFor(p.id)).length;
+    status.textContent=pending?'CHECKING LIVE SOURCES':live+' LIVE · '+cached+' SNAPSHOT'+(cached===1?'':'S');
     updated.textContent=updatedAt?'LAST LIVE CHECK · '+new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(updatedAt):'AUTO-REFRESH EVERY 10 MIN';
   }
   async function fetchJson(url){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9500);try{const r=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timeout)}}
   async function checkFeed(){
     const seq=++requestNo;refresh.disabled=true;refresh.textContent='↻ CHECKING FEEDS…';
     for(const id of Object.keys(health))health[id]='pending';render();
+    try{const cached=await fetchJson('social-pulse.json?refresh='+Date.now());if(seq===requestNo&&cached&&typeof cached==='object'){snapshots=cached;render()}}catch(e){/* Live feeds can still load independently. */}
     const tasks=[
       fetchJson('https://api.bsky.app/xrpc/app.bsky.unspecced.getTrendingTopics?limit=8').then(d=>{
         if(seq!==requestNo)return;if(!Array.isArray(d.topics))throw Error('Invalid topics');
