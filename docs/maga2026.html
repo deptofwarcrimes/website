@@ -250,9 +250,8 @@ function render(){
     if(OCCUPATION_SOURCES[p.name]){const link=document.createElement('a');link.href=OCCUPATION_SOURCES[p.name];link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Source ↗';occupation.append(link);}
     const arrest=document.createElement('p');arrest.className='arrest-record';const arrestLabel=document.createElement('strong');arrestLabel.textContent=['Cameron Higby',"James O'Keefe",'Dinesh D’Souza','Michael Flynn'].includes(p.name)?'Criminal case reporting':'Prior arrest reporting';arrest.append(arrestLabel);
     const arrestRecord=ARREST_RECORDS[p.name];
-    if(arrestRecord){arrest.append(document.createTextNode(arrestRecord.text+' '));for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';arrest.append(link,document.createTextNode(' '));}}
-    else{arrest.append('Not yet researched. This does not mean an arrest record exists or does not exist.');}
-    card.append(name,toggle,occupation,arrest);
+    card.append(name,toggle,occupation);
+    if(arrestRecord&&!['Jesse Watters','Greg Gutfeld','Mike Lindell'].includes(p.name)){arrest.append(document.createTextNode(arrestRecord.text+' '));for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';arrest.append(link,document.createTextNode(' '));}card.append(arrest);}
     }
     frag.appendChild(card);
   }
