@@ -197,6 +197,20 @@ const ARREST_RECORDS={
   "Kid Rock":{text:"1991 and 1997: The Smoking Gun reported alcohol-related arrests in Michigan; the dispositions are unclear. 2005: Arrested in Nashville and pleaded no contest to criminal assault; he received an 11-month, 29-day suspended sentence, eight hours of anger management and $180 restitution. 2007: Arrested after a Georgia Waffle House fight; in 2008 he pleaded no contest to simple battery and received one year of probation, a $1,000 fine, 80 hours of community service and six hours of anger management.",sources:[{label:"Michigan arrests",url:"https://www.thesmokinggun.com/mugshots/celebrity/music/kid-rock"},{label:"Nashville case",url:"https://1259.newstogo.us/2005/06/16/kid-rock-sued-for-575000-over-assault-at-strip-club/"},{label:"Georgia case",url:"https://www.latimes.com/archives/la-xpm-2008-jul-23-et-quick23.s2-story.html"}]},
   "Alex Jones":{text:"2020: Arrested in Texas on a DWI allegation. The Travis County attorney's office rejected the charge later that year.",sources:[{label:"Arrest report",url:"https://spectrumnews1.com/wi/madison/ap-top-news/2020/03/10/conspiracy-theorist-alex-jones-arrested-for-dwi-in-texas"},{label:"Case outcome",url:"https://www.washingtonpost.com/national/texas-prosecutors-drop-alex-jones-drunken-driving-charge/2020/09/29/dc0509d8-027f-11eb-b92e-029676f9ebec_story.html"}]}
 };
+const CASE_SUMMARIES={
+  "Dinesh D’Souza":[["2014","Illegal campaign contributions in others' names","Guilty plea; five years' probation, eight months' community confinement and $30,000 fine. Pardoned in 2018."]],
+  "Michael Flynn":[["2017","False statements to the FBI","Guilty plea; later sought to withdraw it. Pardoned in 2020; case dismissed as moot."]],
+  "Nick Sortor":[["2022","Criminal mischief (Kentucky)","Guilty plea; two years' probation. A 2023 probation warrant was reported; current status unverified."],["Date not verified","DUI (Kentucky)","One conviction reported by The Guardian."],["October 2, 2025","Suspected disorderly conduct (Portland)","Prosecution declined; prosecutors found his physical actions defensive."]],
+  "Cameron Higby":[["October 28, 2026","Felony unlawful voting and identity theft","Charges disputed and pending; released without bail. Hearing scheduled January 13, 2027. Case 27-CR-26-28437."]],
+  "James O'Keefe":[["2010","Entering federal property under false pretenses","Guilty plea; three years' probation, $1,500 fine and 100 hours' community service."],["October 28, 2026","Felony unlawful voting and identity theft","Charges disputed and pending; released without bail. Hearing scheduled January 13, 2027. Case 27-CR-26-28438."]],
+  "Spencer Pratt":[["September 11, 2010","Undeclared firearms (Costa Rica)","Released after surrendering weapons; Pratt said he was barred from returning."]],
+  "Donald Trump Jr.":[["2001","Public drunkenness (New Orleans)","Arrest reported; outcome unverified."]],
+  "Laura Loomer":[["2017","Criminal trespass and disorderly conduct","Arrested; outcome unverified."]],
+  "Steve Bannon":[["2020","Federal charges involving We Build the Wall","Pardoned in the federal case."],["2025","Scheme to defraud (New York)","Guilty plea in a separate state case."]],
+  "Roger Stone":[["2019","Obstruction, false statements and witness tampering","Convicted on seven counts; sentenced to 40 months. Sentence commuted and pardon granted in 2020."]],
+  "Kid Rock":[["1991 and 1997","Alcohol-related arrests (Michigan)","Reported arrests; charges and outcomes unverified."],["2005","Criminal assault (Nashville)","No-contest plea; suspended sentence, anger management and $180 restitution."],["2007","Simple battery (Georgia)","No-contest plea; one year probation, $1,000 fine, community service and anger management."]],
+  "Alex Jones":[["2020","DWI allegation (Texas)","Charge rejected by prosecutors."]]
+};
 const PUBLIC_BREAKS={
   "Candace Owens":{note:"Publicly opposed Trump over the Iran war and his handling of the Epstein files.",source:"Axios · April 14, 2026",url:"https://www.axios.com/2026/04/14/maga-women-media-megaphone"},
   "Tucker Carlson":{note:"Said he would no longer support the Republican Party after breaking with Trump over the Iran war.",source:"Associated Press · June 22, 2026",url:"https://apnews.com/article/2da45ec63516d0cc9f0d2ea1891839d2"},
@@ -251,7 +265,7 @@ function render(){
     const arrest=document.createElement('p');arrest.className='arrest-record';const arrestLabel=document.createElement('strong');arrestLabel.textContent=['Cameron Higby',"James O'Keefe",'Dinesh D’Souza','Michael Flynn'].includes(p.name)?'Criminal case reporting':'Prior arrest reporting';arrest.append(arrestLabel);
     const arrestRecord=ARREST_RECORDS[p.name];
     card.append(name,toggle,occupation);
-    if(arrestRecord&&!['Jesse Watters','Greg Gutfeld','Mike Lindell'].includes(p.name)){arrest.append(document.createTextNode(arrestRecord.text+' '));for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';arrest.append(link,document.createTextNode(' '));}card.append(arrest);}
+    if(arrestRecord&&CASE_SUMMARIES[p.name]){for(const entry of CASE_SUMMARIES[p.name]){for(const [index,label] of ['Date','Charge','Outcome'].entries()){if(index||arrest.lastChild!==arrestLabel)arrest.append(document.createElement('br'));const bold=document.createElement('b');bold.textContent=label+': ';arrest.append(bold,document.createTextNode(entry[index]));}arrest.append(document.createElement('br'));}for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';arrest.append(link,document.createTextNode(' '));}card.append(arrest);}
     }
     frag.appendChild(card);
   }
