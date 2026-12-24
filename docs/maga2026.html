@@ -24,8 +24,9 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,6.5vw,82px);
 .filters button[aria-pressed="true"]{background:var(--panel2);color:var(--ink);border-color:#8794b0}
 .filters button:focus-visible,.portrait-toggle:focus-visible,.modal-button:focus-visible,.view-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .meta{color:var(--muted);font-size:13px;margin:0 0 15px}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);align-items:start}
 .profile{display:block;width:100%;padding:11px;background:linear-gradient(160deg,#242a3d,#1c2234);border:1px solid var(--stroke);border-radius:12px;color:var(--ink);text-align:center;font:inherit;box-shadow:0 2px 12px rgba(0,0,0,.10);transition:transform .18s,border-color .18s,background .18s}
+.case-details{margin-top:10px;text-align:left}.case-details summary{cursor:pointer;list-style:none;border:1px solid var(--stroke);border-radius:7px;padding:8px 9px;color:var(--accent);font-size:11px;font-weight:650}.case-details summary::-webkit-details-marker{display:none}.case-details summary:after{content:'+';float:right;font-size:15px;line-height:1}.case-details[open] summary:after{content:'−'}.case-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .profile:hover{transform:translateY(-4px);border-color:rgba(226,201,144,.67);background:#293248}
 .name{font:700 clamp(12px,1.2vw,17px)/1.2 Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;min-height:43px;margin-bottom:10px;overflow-wrap:anywhere}
 .portrait{aspect-ratio:1.08/1;display:block;width:100%;object-fit:cover;border-radius:7px;background:#101624}
@@ -265,7 +266,7 @@ function render(){
     const arrest=document.createElement('p');arrest.className='arrest-record';const arrestLabel=document.createElement('strong');arrestLabel.textContent=['Cameron Higby',"James O'Keefe",'Dinesh D’Souza','Michael Flynn'].includes(p.name)?'Criminal case reporting':'Prior arrest reporting';arrest.append(arrestLabel);
     const arrestRecord=ARREST_RECORDS[p.name];
     card.append(name,toggle,occupation);
-    if(arrestRecord&&CASE_SUMMARIES[p.name]){for(const entry of CASE_SUMMARIES[p.name]){for(const [index,label] of ['Date','Charge','Outcome'].entries()){if(index||arrest.lastChild!==arrestLabel)arrest.append(document.createElement('br'));const bold=document.createElement('b');bold.textContent=label+': ';arrest.append(bold,document.createTextNode(entry[index]));}arrest.append(document.createElement('br'));}for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';arrest.append(link,document.createTextNode(' '));}card.append(arrest);}
+    if(arrestRecord&&CASE_SUMMARIES[p.name]){for(const entry of CASE_SUMMARIES[p.name]){for(const [index,label] of ['Date','Charge','Outcome'].entries()){if(index||arrest.lastChild!==arrestLabel)arrest.append(document.createElement('br'));const bold=document.createElement('b');bold.textContent=label+': ';arrest.append(bold,document.createTextNode(entry[index]));}arrest.append(document.createElement('br'));}for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';arrest.append(link,document.createTextNode(' '));}const details=document.createElement('details');details.className='case-details';const summary=document.createElement('summary');summary.textContent='View case details';details.append(summary,arrest);card.append(details);}
     }
     frag.appendChild(card);
   }
