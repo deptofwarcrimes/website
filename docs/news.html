@@ -232,6 +232,37 @@ body{background:#0b1928;color:#f1eee4}body:before,body:after{display:none}
 /* Homepage direction: editorial opening and a calm, readable briefing surface. */
 body{background:#e7e4d8;color:#142c32;font-family:'DM Sans',system-ui,sans-serif}body:before,body:after{display:none}.briefing-shell{width:min(1320px,100%);padding:0 32px 38px}.signal-header{margin:0 -32px;padding:20px 32px;border:0;border-radius:0;background:#10232d;color:#f7f5ed;box-shadow:none}.signal-header:before{display:none}.signal-header .mark{border-color:#9fd0c3;background:transparent;color:#9fd0c3;box-shadow:none}.signal-header .brand,.signal-header .snapshot{color:#f7f5ed}.signal-header .brand-sub,.signal-header .snapshot small{color:#aec7bd}.signal-header .brand em{color:#9fd0c3}.home-hero{margin:0 -32px;background:#10232d;color:#f7f5ed;padding:68px 32px 58px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:42px}.home-hero-kicker{color:#9fd0c3;font:600 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.home-hero h1{font:400 clamp(42px,5.1vw,72px)/1.08 Georgia,serif;letter-spacing:-.055em;max-width:650px;margin:25px 0}.home-hero p{color:#bacbc7;font-size:16px;line-height:1.75;max-width:520px}.home-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.home-hero-actions a{display:inline-flex;align-items:center;gap:24px;background:#9fd0c3;color:#102a2b;padding:14px 18px;font-weight:800;text-decoration:none}.home-hero-actions a+ a{background:transparent;color:#e3eee8;border:1px solid #607b77}.home-map{position:relative;min-height:330px;display:grid;place-items:center;overflow:hidden;border:1px solid #476762;background:radial-gradient(ellipse at center,#335a59,#1c3a40 48%,#142c37 80%)}.home-map:before{content:'';position:absolute;inset:0;background:linear-gradient(#a1d3bc0c 1px,transparent 1px),linear-gradient(90deg,#a1d3bc0c 1px,transparent 1px);background-size:40px 40px}.home-map svg{position:relative;width:93%}.home-map .land{fill:#8db4a4;opacity:.28;stroke:#a3c9b4}.home-map .grid{fill:none;stroke:#b9e2c9;opacity:.3}.home-map .point{fill:#f3a484;animation:home-pulse 4s ease-in-out infinite}.home-map-label{position:absolute;bottom:18px;left:20px;color:#b4d4c9;font:500 9px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}@keyframes home-pulse{50%{opacity:.4}}.home-intro,.featured-work{margin-top:48px}.home-section-label{color:#587671}.featured-card{transition:background .2s}.featured-card:hover{background:#d6e1d7}.briefing-shell footer{color:#536864;border-color:#aabbb2}.briefing-shell footer b{color:#8d4e39}.briefing-shell footer a{color:#244a4c}@media(max-width:760px){.briefing-shell{padding-left:18px;padding-right:18px}.signal-header{margin:0 -18px;padding:16px 18px}.home-hero{margin:0 -18px;padding:46px 18px;grid-template-columns:1fr;gap:26px}.home-map{min-height:240px}.home-intro,.featured-work{margin-top:32px}}@media(prefers-reduced-motion:reduce){.home-map .point{animation:none}}
 .featured-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.featured-card:hover{background:#294942;border-color:#9fd0c3}.home-section-label{color:#496861}.home-section-label:after{background:#aabbb2}@media(max-width:900px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.featured-grid{grid-template-columns:1fr}}
+/* Shared editorial surfaces across news, investigations and social feeds. */
+.home-intro,.featured-card,.brief-console,.social-screen{background:#132b37;border:1px solid #536e72;box-shadow:none;color:#f1eee4}
+.home-intro:after,.brief-console:before,.brief-console .feature:before,.social-screen:before{display:none}
+.home-intro-kicker,.featured-card small,.trend-column h2,.trend-refresh,.social-eyebrow{color:#9fd0c3}
+.trend-column,.brief-console .feature,.brief-console .radar,.social-pulse .platform-row,.social-pulse .platform-row-body{background:#10232d;border-color:#405e62;box-shadow:none}
+.trend-column li a,.featured-card h3,.brief-console .feature h2,.social-pulse .platform-name{color:#f5f3eb}
+.featured-card:hover,.social-pulse .platform-topic:hover{background:#21434a;border-color:#9fd0c3}
+.featured-card span,.trend-column .trend-source,.brief-console .source-link,.social-pulse .platform-source a{color:#b5d9cc}
+.brief-console{padding:0;gap:0;overflow:hidden;margin-top:18px;min-height:0}
+.brief-console .feature,.brief-console .radar{border:0;border-radius:0}
+.brief-console .feature{padding:28px 30px}
+.brief-console .feature h2{font:400 clamp(27px,3vw,42px)/1.13 Georgia,serif;letter-spacing:-.035em;text-transform:none}
+.brief-console .features-top,.brief-console .feature-footer{border-color:#405e62}
+.brief-console .pill{border-color:#5a8076;background:transparent;color:#b8ded0}
+.brief-console .read{background:#9fd0c3;color:#102a2b;box-shadow:none}
+.brief-console .chip,.brief-console .radar-title,.brief-console .radar-note{background:#193641;border-color:#405e62;color:#c0ddd2}
+.brief-console .radar{border-left:1px solid #405e62}
+.briefing-shell .ticker{margin-top:16px;background:#e7eee5;border:1px solid #aabbb2;box-shadow:none}
+.briefing-shell .ticker-label{background:#1a3a3e;color:#d3ece0}.briefing-shell .ticker-label:after{border-left-color:#1a3a3e}
+.social-shell{padding:0;border:0;background:none;box-shadow:none}.social-screen{padding:clamp(20px,3.5vw,42px)}
+.social-title{font:400 clamp(30px,4vw,48px)/1.08 Georgia,serif;letter-spacing:-.035em;text-transform:none;color:#f1eee4}
+.social-title span{color:#9fd0c3!important}.social-subtitle{font-size:13px;color:#c0d3cb}
+.social-sync,.social-refresh{background:#193641;border-color:#587a74;color:#d0e8dc}
+.social-pulse .platform-row:before{width:3px;box-shadow:none}.social-pulse .platform-icon{background:#193641;border-color:#587a74}
+.social-pulse .platform-name{font:700 16px/1.2 var(--font);letter-spacing:0;text-transform:none}
+.social-pulse .platform-link{background:transparent;border-color:#587a74;color:#c5e4d8}
+.social-pulse .platform-link:hover{background:#284b4a;color:#fff}
+.social-pulse .platform-topic{background:#193641;border-color:#405e62;color:#e5f0e7}
+.social-pulse .topic-position{color:#9fd0c3}.social-pulse .platform-source{color:#a8c2b8}
+.social-bottom{border-color:#405e62;color:#aec9bd}.social-bottom strong{color:#d6e9df}
+@media(max-width:760px){.brief-console .feature{padding:22px 18px}.brief-console .radar{border-left:0;border-top:1px solid #405e62}.social-screen{padding:20px 16px}}
 </style>
 <meta property="og:title" content="THE PULSE — U.S. News Brief | Nov. 7, 2026">
 <meta property="og:description" content="Five sourced U.S. news stories in an animated editorial briefing.">
