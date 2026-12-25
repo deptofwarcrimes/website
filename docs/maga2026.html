@@ -63,6 +63,17 @@ header .stars{grid-column:1/-1;letter-spacing:.25em;font-size:12px}header h1{mar
 .occupation{margin:10px 0 0;color:#d3dbea;font-size:12px;line-height:1.45}.occupation small{display:block;color:var(--muted);margin-bottom:3px}.occupation a,.modal-source a{color:var(--accent);text-underline-offset:2px}.modal-source{margin:0;padding:0 20px 8px;font-size:12px;color:var(--muted)}
 .arrest-record{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--stroke);color:#d3dbea;font-size:12px;line-height:1.45}.arrest-record strong{display:block;color:var(--muted);font-size:11px}.arrest-record a{color:var(--accent);text-underline-offset:2px}
 @media(max-width:640px){header{grid-template-columns:1fr;gap:12px}.toolbar{padding:12px}.search{flex:auto;width:100%}}
+/* Graph nodes represent archive entries; proximity is a layout choice, not a relationship. */
+.graph{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:24px 18px;min-height:460px;padding:36px 24px;border:1px solid #34445a;border-radius:12px;background-color:#0b1220;background-image:radial-gradient(#8aa7c62e 1px,transparent 1px);background-size:22px 22px}
+.graph-node{display:flex;flex-direction:column;align-items:center;gap:8px;width:110px;padding:0;border:0;background:none;color:#e3edf7;font:600 12px/1.25 system-ui,sans-serif;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.graph-node img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid #65b6d4;background:#17263b;box-shadow:0 0 0 4px #65b6d425,0 5px 20px #0009;transition:transform .18s,box-shadow .18s}
+.graph-node{animation:node-float 7s ease-in-out infinite;animation-delay:calc(var(--node-index) * -0.43s)}
+.graph-node:nth-child(3n){animation-duration:8.6s;--drift-x:-12px;--drift-y:13px}.graph-node:nth-child(4n){animation-duration:6.2s;--drift-x:14px;--drift-y:-10px}.graph-node:nth-child(5n){animation-duration:9.1s;--drift-x:-9px;--drift-y:-14px}
+.graph-node:hover,.graph-node:focus-visible{animation-play-state:paused}
+@keyframes node-float{0%,100%{transform:translate(0,0)}25%{transform:translate(var(--drift-x,10px),var(--drift-y,-12px))}50%{transform:translate(calc(var(--drift-x,10px) * -.5),-5px)}75%{transform:translate(calc(var(--drift-x,10px) * -.8),calc(var(--drift-y,-12px) * -.6))}}
+@media(prefers-reduced-motion:reduce){.graph-node{animation:none}}
+.graph-node[data-group="added"] img{border-color:#d7ad72;box-shadow:0 0 0 4px #d7ad7225,0 5px 20px #0009}.graph-node:hover img,.graph-node:focus-visible img{transform:scale(1.09);box-shadow:0 0 0 5px #b8e9ff70,0 0 25px #60c9ff66}.graph-node:focus-visible{outline:2px solid #e2c990;outline-offset:5px;border-radius:8px}.graph-node .break-marker{color:#ff999e;font-size:10px}.graph-legend{color:#a9b3cc;font-size:12px;margin:0 0 14px}.graph-legend span{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#65b6d4}.graph-legend span.added{background:#d7ad72;margin-left:14px}.modal-source a{display:inline-block;margin-right:12px}.modal-source{line-height:1.8}
+@media(max-width:640px){.graph{gap:20px 8px;padding:24px 8px}.graph-node{width:90px}.graph-node img{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -70,7 +81,7 @@ header .stars{grid-column:1/-1;letter-spacing:.25em;font-size:12px}header h1{mar
 <header>
 <div class="stars" aria-hidden="true">★ ★ ★</div>
 <h1>MAGA 2026</h1>
-<p class="subtitle">Browse occupations below each portrait. Select a portrait for the full image and record. A red X marks a documented public break with Trump or the MAGA coalition. Arrow keys move between enlarged portraits.</p>
+<p class="subtitle">Explore the people in the archive as a graph. Select a node to open its terminal record. Colors identify the original and added collections; they do not imply relationships between people.</p>
 </header>
 <div class="toolbar">
 <input class="search" type="search" id="search" autocomplete="off" placeholder="Search people..." aria-label="Search people">
@@ -81,7 +92,8 @@ header .stars{grid-column:1/-1;letter-spacing:.25em;font-size:12px}header h1{mar
 </div>
 </div>
 <p id="count" class="meta" role="status" aria-live="polite"></p>
-<section id="gallery" class="grid" aria-label="Portrait gallery"></section>
+<p class="graph-legend"><span></span>Original screenshots <span class="added"></span>Added names · Red label indicates a documented public break</p>
+<section id="gallery" class="graph" aria-label="People graph"></section>
 <p id="empty" class="empty" hidden>No matching people found. Try a different name.</p>
 <footer>Most portrait images are cropped from the previously generated collage and may not exactly match original source photography. Inclusion does not imply a person's current political endorsement.</footer>
 </main>
@@ -241,9 +253,11 @@ let visible=[];
 let activeIndex=-1;
 let lastClicked=null;
 let terminalTimer;
-const TERMINAL_CHAR_MS=35;
+const TERMINAL_CHAR_MS=5;
 const TERMINAL_KNOWN_FOR={"Ben Shapiro":"Those fucking eyebrows","Benny Johnson":"Paid Russian Agent, still in the closet, but we all know and just pretend like we dont","Cameron Higby":"Took a trip to Israel, hated Muslims ever since.","Dan Bongino":"GIVING UP AFTER A FEW MONTHS","Hodgetwins":"Just as confused as Jammin Lu","JamminLu":"Simping for Trump while being a Proud Mexican","JD Vance":"Very fond of couches","Karoline Leavitt":"Called her generation Silver Spoon Fed, while being married to a 60yr old Billionaire","Kid Rock":"Being a walking definition of White Trash","Laura Loomer":"Eating dog food/Blowing Bannon","Mike Lindell":"Still just a pillow guy, just more racist","Nick Shirley":"Tried to be the next Charlie Kirk, failed","Nick Sortor":"Self Proclaimed Journalist, No Formal Education, Spread False report about Talarico days before midterms","Stephen Miller":"Lineage traces back to Satan","Steven Crowder":"Wife Beater","Tim Pool":"Paid Russian Agent with a Beanie Obsession","Zach Bonfilio":"Shitty Contractor in Texas, called a PEDO by Grok"};
 function render(){
+  renderGraph();
+  return;
   const q=search.value.trim().toLocaleLowerCase();
   visible=PEOPLE.filter(p=>(filter==='all'||p.group===filter)&&p.name.toLocaleLowerCase().includes(q));
   gallery.replaceChildren();
@@ -282,6 +296,26 @@ function render(){
   count.textContent=visible.length+' of '+PEOPLE.length+' people';
   empty.hidden=visible.length!==0;
 }
+function renderGraph(){
+  const q=search.value.trim().toLocaleLowerCase();
+  visible=PEOPLE.filter(p=>(filter==='all'||p.group===filter)&&p.name.toLocaleLowerCase().includes(q));
+  gallery.replaceChildren();
+  const frag=document.createDocumentFragment();
+  visible.forEach((person,index)=>{
+    const node=document.createElement('button');
+    node.type='button';node.className='graph-node';node.dataset.group=person.group;node.style.setProperty('--node-index',index);
+    node.setAttribute('aria-label','Open terminal record for '+person.name);
+    const image=document.createElement('img');image.src=person.image;image.alt='';image.loading=index<18?'eager':'lazy';image.decoding='async';
+    const label=document.createElement('span');label.textContent=person.name;
+    node.append(image,label);
+    if(PUBLIC_BREAKS[person.name]){const marker=document.createElement('span');marker.className='break-marker';marker.textContent='PUBLIC BREAK';node.append(marker);}
+    node.addEventListener('click',()=>{lastClicked=node;openAt(index)});
+    frag.append(node);
+  });
+  gallery.append(frag);
+  count.textContent=visible.length+' of '+PEOPLE.length+' people';
+  empty.hidden=visible.length!==0;
+}
 function updateModal(){
   if(!visible.length || activeIndex<0)return;
   const person=visible[activeIndex];
@@ -292,7 +326,10 @@ function updateModal(){
   if(publicBreak){const link=document.createElement('a');link.href=publicBreak.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=publicBreak.source+' ↗';modalSource.append(link);}
   else if(OCCUPATION_SOURCES[person.name]){modalSource.append('Occupation checked December 2026 · ');const link=document.createElement('a');link.href=OCCUPATION_SOURCES[person.name];link.target='_blank';link.rel='noopener noreferrer';link.textContent='View source ↗';modalSource.append(link);}else{modalSource.textContent='Occupation is an earlier description and has not been reverified.';}
   clearTimeout(terminalTimer);
-  const record=publicBreak ? publicBreak.note : 'NAME: '+person.name.toUpperCase()+'\nOCCUPATION: '+(KNOWN_FOR[person.name]||'TBD').toUpperCase()+'\nKNOWN FOR: '+(TERMINAL_KNOWN_FOR[person.name]||'TBD');
+  const arrestRecord=ARREST_RECORDS[person.name];
+  if(arrestRecord)for(const source of arrestRecord.sources){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.label+' ↗';modalSource.append(' ',link);}
+  if(person.name==='Jake Lang'||person.name==='John McEntee'){const photo=document.createElement('a');photo.href=person.name==='Jake Lang'?'https://commons.wikimedia.org/wiki/File:Jake_Lang_2026_(cropped).png':'https://commons.wikimedia.org/wiki/File:Updated_McEntee_(cropped_3).png';photo.target='_blank';photo.rel='noopener noreferrer';photo.textContent=person.name==='Jake Lang'?'Photo: Def Noodles · CC BY 4.0 ↗':'Photo: Wikimedia Commons · CC0 ↗';modalSource.append(' ',photo);}
+  const record='NAME: '+person.name+'\nOCCUPATION: '+(KNOWN_FOR[person.name]||'Not yet verified.')+(TERMINAL_KNOWN_FOR[person.name]?'\nKNOWN FOR: '+TERMINAL_KNOWN_FOR[person.name]:'')+(publicBreak?'\n\nPUBLIC BREAK: '+publicBreak.note:'')+(arrestRecord?'\n\nCASE REPORTING: '+arrestRecord.text:'');
   terminalOutput.textContent='';terminalOutput.classList.add('typing');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){terminalOutput.textContent=record;terminalOutput.classList.remove('typing');return;}
   let cursor=0;const type=()=>{terminalOutput.textContent=record.slice(0,cursor++);if(cursor<=record.length)terminalTimer=setTimeout(type,TERMINAL_CHAR_MS);else terminalOutput.classList.remove('typing');};type();
