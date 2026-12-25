@@ -263,6 +263,18 @@ body{background:#e7e4d8;color:#142c32;font-family:'DM Sans',system-ui,sans-serif
 .social-pulse .topic-position{color:#9fd0c3}.social-pulse .platform-source{color:#a8c2b8}
 .social-bottom{border-color:#405e62;color:#aec9bd}.social-bottom strong{color:#d6e9df}
 @media(max-width:760px){.brief-console .feature{padding:22px 18px}.brief-console .radar{border-left:0;border-top:1px solid #405e62}.social-screen{padding:20px 16px}}
+/* Compact network overview: retain every topic, freshness label and source. */
+.social-screen{padding:clamp(18px,2.5vw,30px)}
+.social-pulse .social-top{margin-bottom:10px}.social-title{font-size:clamp(28px,3vw,38px);margin:5px 0}.social-subtitle{line-height:1.4}
+.social-pulse .social-toolbar{padding:9px 0;margin:10px 0 12px}
+.social-pulse .social-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.social-pulse .platform-row-head{gap:9px;padding:10px 12px 8px}.social-pulse .platform-icon{width:30px;height:30px;flex-basis:30px;font-size:14px}
+.social-pulse .platform-name{font-size:14px}.social-pulse .platform-context{font-size:9px;margin-top:2px}.social-pulse .platform-link{font-size:9px;padding:7px}
+.social-pulse .platform-row-body{padding:9px 12px 10px;border-top:1px solid #405e62}.social-pulse .platform-status{margin-bottom:7px;line-height:1.4}
+.social-pulse .platform-topic-list{display:flex;flex-wrap:wrap;gap:5px}.social-pulse .platform-topic{min-height:0;flex:1 1 125px;padding:7px 8px;font-size:11px;line-height:1.35}
+.social-pulse .platform-source{margin-top:7px}.social-pulse .social-bottom{margin-top:12px}
+@media(max-width:760px){.social-pulse .social-list{grid-template-columns:1fr}.social-pulse .social-top{flex-direction:row;align-items:center}.social-pulse .social-sync{width:auto;min-width:0;justify-content:center}.social-pulse .platform-topic{flex-basis:135px}}
+@media(max-width:490px){.social-pulse .social-top{flex-wrap:wrap}.social-pulse .social-sync{width:auto}.social-pulse .platform-topic{flex-basis:125px}}
 </style>
 <meta property="og:title" content="THE PULSE — U.S. News Brief | Nov. 7, 2026">
 <meta property="og:description" content="Five sourced U.S. news stories in an animated editorial briefing.">
@@ -716,7 +728,7 @@ body{background:#e7e4d8;color:#142c32;font-family:'DM Sans',system-ui,sans-serif
 <section class="social-pulse" id="social-pulse" aria-label="Social media trending topics by platform">
   <div class="social-shell"><div class="social-screen">
     <div class="social-top">
-      <div><div class="social-eyebrow">◉ SIGNAL MONITOR / SOCIAL NETWORK INTELLIGENCE</div><h2 class="social-title">SOCIAL <span style="color:#eaa17a">PULSE</span> // BY NETWORK</h2><p class="social-subtitle">One scrollable list of social networks, with each network’s trending topics, hashtags or popular posts directly underneath. Sources and freshness are shown for every row.</p></div>
+      <div><div class="social-eyebrow">◉ SIGNAL MONITOR / SOCIAL NETWORK INTELLIGENCE</div><h2 class="social-title">SOCIAL <span style="color:#eaa17a">PULSE</span> // BY NETWORK</h2><p class="social-subtitle">Trending topics and popular posts by network, with sources and freshness shown for each.</p></div>
       <div class="social-sync" aria-live="polite"><span class="social-led" id="social-led"></span><span id="social-sync-status">CONNECTING TO PUBLIC FEEDS</span></div>
     </div>
     <div class="social-toolbar"><div class="social-toolbar-text"><span class="social-beacon" aria-hidden="true">●</span> 07 NETWORK RECEIVERS / US WHERE AVAILABLE</div><button class="social-refresh" id="social-refresh" type="button">↻ REFRESH LIVE SOURCES</button></div>
