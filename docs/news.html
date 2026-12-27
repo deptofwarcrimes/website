@@ -275,6 +275,31 @@ body{background:#e7e4d8;color:#142c32;font-family:'DM Sans',system-ui,sans-serif
 .social-pulse .platform-source{margin-top:7px}.social-pulse .social-bottom{margin-top:12px}
 @media(max-width:760px){.social-pulse .social-list{grid-template-columns:1fr}.social-pulse .social-top{flex-direction:row;align-items:center}.social-pulse .social-sync{width:auto;min-width:0;justify-content:center}.social-pulse .platform-topic{flex-basis:135px}}
 @media(max-width:490px){.social-pulse .social-top{flex-wrap:wrap}.social-pulse .social-sync{width:auto}.social-pulse .platform-topic{flex-basis:125px}}
+/* The Pulse: dark editorial masthead and investigation-led front page. */
+body{background:#090c0f;color:#eeeae5;font-family:Arial,Helvetica,sans-serif}
+.briefing-shell{width:min(1280px,100%);padding:0 32px 38px;background:#11161a}
+.signal-header{margin:0;padding:20px 0 12px;background:transparent;border-bottom:1px solid #697078}
+.signal-header .identity{gap:14px}.signal-header .mark{width:auto;height:auto;border:0;border-radius:0;background:none;color:#f11e32;font:900 38px/1 Arial;box-shadow:none}
+.signal-header .brand{font:700 clamp(26px,3vw,38px)/1 Georgia,serif;letter-spacing:-.04em;color:#f3f0ea}.signal-header .brand em{color:inherit}
+.signal-header .brand-sub{border-left:1px solid #71777c;margin:0 0 0 10px;padding:5px 0 5px 18px;color:#d4d5d6;font:700 10px Arial;letter-spacing:.2em}
+.signal-header .identity>div:last-child{display:flex;align-items:center}.signal-header .snapshot,.signal-header .snapshot small{color:#d3d4d4}.signal-header .live-dot{background:#ed1b32;box-shadow:none}
+.section-nav{display:flex;gap:clamp(16px,3vw,36px);align-items:center;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #697078;scrollbar-width:thin}
+.section-nav a{display:block;padding:14px 0 12px;color:#d5d6d7;font:800 10px Arial;letter-spacing:.14em;text-transform:uppercase}.section-nav a:first-child{color:#f2ad34;border-bottom:3px solid #f2ad34}.section-nav a:hover{color:#f2ad34}
+.briefing-shell main{display:flex;flex-direction:column}.featured-work{order:-2;margin:18px 0 0}.featured-work>.home-section-label{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.featured-grid{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(220px,1fr);grid-template-rows:repeat(3,1fr);gap:0 12px}
+.featured-card{min-height:0;padding:12px 18px;border:0;border-bottom:1px solid #4a5054;background:transparent;color:#eeeae5;box-shadow:none;display:block}
+.featured-card:hover{background:#1b2227;transform:none}.featured-card small,.featured-card span{display:none}.featured-card h3{margin:0 0 4px;color:#eeeae5;font:700 clamp(18px,2vw,24px)/1.08 Georgia,serif}.featured-card h3:after{content:'  →';color:#ed1b32;font-family:Arial}.featured-card p{margin:0;color:#c2c5c8;font:13px/1.4 Arial}
+.featured-card:first-child{grid-row:1 / 4;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:290px;padding:35px;background:linear-gradient(90deg,#0b1119e8,#0b11198a 48%,#0b111918),url('images/news-investigation-illustration.webp') center 56%/cover}
+.featured-card:first-child small{display:block;margin-bottom:18px;color:#f5ae2d;font:800 10px Arial;letter-spacing:.19em;text-transform:uppercase}.featured-card:first-child small:after{content:'';display:block;width:32px;margin-top:15px;border-bottom:3px solid #ed1b32}
+.featured-card:first-child h3{font-size:clamp(34px,4vw,52px);margin:0 0 6px}.featured-card:first-child h3:after{content:none}.featured-card:first-child p{font-size:14px}.featured-card:first-child span{display:inline-block;margin-top:16px;padding:11px 15px;background:#f1b449;color:#101316;font:800 10px Arial;letter-spacing:.1em}
+.featured-card:last-child{border-bottom:0}
+.trend-intro{order:-1;margin:16px 0 0;padding:20px 0;border:0;border-top:1px solid #697078;background:none;color:#eeeae5}
+.trend-heading{display:block;border-left:5px solid #ed1b32;padding-left:16px}.trend-heading .home-intro-kicker{display:none}.trend-heading h1{font:700 clamp(32px,4vw,48px)/1 Georgia,serif;letter-spacing:-.03em;margin:0 0 5px;color:#eeeae5}.trend-heading p{color:#c7c8ca;font:14px/1.4 Arial}.trend-refresh{display:block;margin-top:6px;color:#aab0b3;font:10px Arial}
+.trend-columns{grid-template-columns:minmax(0,2.4fr) minmax(200px,1fr);gap:24px;margin-top:20px}.trend-column{border:0;background:none;padding:0}.trend-column+ .trend-column{border-left:1px solid #697078;padding-left:24px}.trend-column h2{color:#f1a832;font:800 10px Arial;letter-spacing:.16em;margin-bottom:10px}.trend-column li{border-top:1px solid #454b50}.trend-column li a{display:block;padding:10px 0;color:#eeeae5;font:700 19px/1.15 Georgia,serif}.trend-column li a:hover{color:#f1b449}.trend-column li a:before{content:'/';padding-right:12px;color:#ed1b32;font:700 22px Arial}.trend-column .trend-source{color:#f1aa32;font:800 10px Arial;letter-spacing:.12em}.trend-note{color:#9ba2a6}.trend-note a{color:#e3b65c}
+.home-section-label{color:#edaa32}.home-section-label:after{background:#697078}
+.brief-console,.brief-console .feature,.brief-console .radar,.social-screen,.social-pulse .platform-row,.social-pulse .platform-row-body{background:#151c21;border-color:#4b555b;color:#eeeae5}.brief-console .read{background:#f1b449;color:#17191a}.brief-console .pill{color:#f1b449;border-color:#765c31}.social-eyebrow,.social-title span{color:#f1b449!important}.social-pulse .platform-topic,.social-sync,.social-refresh{background:#202a30;border-color:#4b555b}.social-pulse .platform-link,.social-pulse .platform-source a{color:#edbb6d}.briefing-shell .ticker{background:#151c21;border-color:#4b555b}.briefing-shell .ticker-label{background:#d72432;color:white}.briefing-shell .ticker-label:after{border-left-color:#d72432}
+footer{color:#a7afb2}footer b,footer a{color:#d3d8d8}
+@media(max-width:700px){.briefing-shell{padding:0 16px 28px}.signal-header .brand-sub{display:none}.signal-header .snapshot{font-size:9px}.section-nav{gap:22px}.featured-grid{grid-template-columns:1fr;grid-template-rows:auto}.featured-card:first-child{grid-row:auto;min-height:260px;padding:24px}.featured-card{padding:14px 3px}.trend-columns{grid-template-columns:1fr}.trend-column+ .trend-column{border-left:0;border-top:1px solid #697078;padding:18px 0 0}.trend-column li a{font-size:17px}}
 </style>
 <meta property="og:title" content="THE PULSE — U.S. News Brief | Nov. 7, 2026">
 <meta property="og:description" content="Five sourced U.S. news stories in an animated editorial briefing.">
@@ -685,9 +710,10 @@ body{background:#e7e4d8;color:#142c32;font-family:'DM Sans',system-ui,sans-serif
 </template>
 <div class="shell briefing-shell">
 <header class="header signal-header">
-  <div class="identity"><div class="mark" aria-hidden="true">↗</div><div><div class="brand">THE <em>PULSE</em></div><div class="brand-sub">U.S. HEADLINE WIRE / EIGHT CATEGORIES</div></div></div>
+  <div class="identity"><div class="mark" aria-hidden="true">/</div><div><div class="brand">THE <em>PULSE</em></div><div class="brand-sub">U.S. HEADLINE WIRE</div></div></div>
   <div class="snapshot"><span class="live-dot" aria-hidden="true"></span>HOURLY BRIEF <small id="snapshot-date">DEC 27, 2026 · 19:48 UTC</small></div>
 </header>
+<nav class="section-nav" aria-label="Page sections"><a href="#featured-work">The situation room</a><a href="#home-title">Latest news</a><a href="#featured-work">Investigations</a><a href="https://deptofwarcrimes.net/foreign-influence" target="_top">Foreign influence</a><a href="https://deptofwarcrimes.net/iran-war" target="_top">War &amp; conflict</a><a href="#feature">The brief</a><a href="#social-pulse">Social pulse</a></nav>
 <main>
 <section class="home-intro trend-intro" aria-labelledby="home-title">
   <div class="home-intro-content">
@@ -702,7 +728,7 @@ body{background:#e7e4d8;color:#142c32;font-family:'DM Sans',system-ui,sans-serif
 <section class="featured-work" id="featured-work" aria-labelledby="featured-title">
   <h2 class="home-section-label" id="featured-title">Start here / featured investigations</h2>
   <div class="featured-grid">
-    <a class="featured-card" href="https://deptofwarcrimes.net/gaza-timeline" target="_top"><small>Timeline / 01</small><h3>Gaza Timeline</h3><p>Follow the events and reporting in chronological context.</p><span>EXPLORE THE TIMELINE ↗</span></a>
+    <a class="featured-card" href="https://deptofwarcrimes.net/gaza-timeline" target="_top"><small>Featured investigation</small><h3>Gaza Timeline</h3><p>Follow the events and reporting in chronological context.</p><span>EXPLORE THE TIMELINE →</span></a>
     <a class="featured-card" href="https://deptofwarcrimes.net/us-war-crimes" target="_top"><small>Investigation / 02</small><h3>U.S. War Crimes</h3><p>Explore the record of U.S. military actions and accountability.</p><span>VIEW THE INVESTIGATION ↗</span></a>
     <a class="featured-card" href="https://deptofwarcrimes.net/foreign-influence" target="_top"><small>Public records / 03</small><h3>Foreign Influence</h3><p>Examine the people and organizations behind foreign influence efforts.</p><span>EXPLORE THE RECORDS ↗</span></a>
     <a class="featured-card" href="https://deptofwarcrimes.net/iran-war" target="_top"><small>Tracker</small><h3>Iran War</h3><p>Follow developments and the human costs of the war.</p><span>VIEW THE TRACKER ↗</span></a>
