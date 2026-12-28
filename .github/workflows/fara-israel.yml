@@ -1,0 +1,29 @@
+name: Refresh Israel-related FARA data
+on:
+  schedule:
+    - cron: '41 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fara-israel-update
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and validate DOJ bulk data
+        run: python scripts/update_fara_israel.py
+      - name: Commit refreshed snapshot
+        run: |
+          if git diff --quiet -- docs/data/fara-israel.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/data/fara-israel.json
+          git commit -m 'chore: refresh Israel FARA snapshot'
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
