@@ -713,18 +713,8 @@ footer{color:#a7afb2}footer b,footer a{color:#d3d8d8}
   <div class="identity"><div class="mark" aria-hidden="true">/</div><div><div class="brand">THE <em>PULSE</em></div><div class="brand-sub">U.S. HEADLINE WIRE</div></div></div>
   <div class="snapshot"><span class="live-dot" aria-hidden="true"></span>HOURLY BRIEF <small id="snapshot-date">DEC 30, 2026 · 21:25 UTC</small></div>
 </header>
-<nav class="section-nav" aria-label="Page sections"><a href="#featured-work">The situation room</a><a href="#home-title">Latest news</a><a href="#featured-work">Investigations</a><a href="https://deptofwarcrimes.net/foreign-influence" target="_top">Foreign influence</a><a href="https://deptofwarcrimes.net/iran-war" target="_top">War &amp; conflict</a><a href="#feature">The brief</a><a href="#social-pulse">Social pulse</a></nav>
+<nav class="section-nav" aria-label="Page sections"><a href="#featured-work">The situation room</a><a href="#feature">Latest news</a><a href="#featured-work">Investigations</a><a href="https://deptofwarcrimes.net/foreign-influence" target="_top">Foreign influence</a><a href="https://deptofwarcrimes.net/iran-war" target="_top">War &amp; conflict</a><a href="#feature">The brief</a><a href="#social-pulse">Social pulse</a></nav>
 <main>
-<section class="home-intro trend-intro" aria-labelledby="home-title">
-  <div class="home-intro-content">
-    <div class="trend-heading"><div><div class="home-intro-kicker">The Pulse / News &amp; search</div><h1 id="home-title">What’s happening.</h1><p>Explore recent headlines and trending U.S. search queries.</p></div><span class="trend-refresh" id="home-trends-updated">CHECKING SEARCH UPDATE</span></div>
-    <div class="trend-columns">
-      <section class="trend-column" aria-labelledby="home-news-title"><h2 id="home-news-title">LATEST NEWS / HOURLY BRIEF</h2><ol id="home-news"><li class="trend-message">Loading headlines…</li></ol><a class="trend-source" href="#feature">VIEW THE FULL BRIEF ↓</a></section>
-      <section class="trend-column" aria-labelledby="home-search-title"><h2 id="home-search-title">TRENDING SEARCHES / UNITED STATES</h2><ol id="home-search"><li class="trend-message">Loading search trends…</li></ol><a class="trend-source" href="https://trends.google.com/trending?geo=US" target="_blank" rel="noopener noreferrer">GOOGLE TRENDS ↗</a></section>
-    </div>
-    <p class="trend-note">News headlines come from the hourly briefing. Search queries come from Google Trends’ U.S. feed and are refreshed with the briefing; trending indicates rising interest, not total search volume. <a href="#social-pulse">Explore social trends ↓</a></p>
-  </div>
-</section>
 <section class="featured-work" id="featured-work" aria-labelledby="featured-title">
   <h2 class="home-section-label" id="featured-title">Start here / featured investigations</h2>
   <div class="featured-grid">
@@ -776,8 +766,6 @@ footer{color:#a7afb2}footer b,footer a{color:#d3d8d8}
 <script>
 (()=>{'use strict';
 const stories=JSON.parse(document.getElementById('story-data').textContent),storyCount=String(stories.length).padStart(2,'0');
-(()=>{const list=document.getElementById('home-news'),fragment=document.createDocumentFragment();stories.slice(0,3).forEach(s=>{const li=document.createElement('li'),a=document.createElement('a');try{const u=new URL(s.source);if(!['http:','https:'].includes(u.protocol))return;a.href=u.href}catch{return}a.target='_blank';a.rel='noopener noreferrer';a.textContent=s.title+' ↗';li.append(a);fragment.append(li)});if(fragment.childNodes.length)list.replaceChildren(fragment);else list.textContent='Headlines unavailable. See the full brief below.';})();
-(()=>{const data=JSON.parse(document.getElementById('search-trend-data').textContent),list=document.getElementById('home-search'),status=document.getElementById('home-trends-updated'),date=Date.parse(data.updated),age=Date.now()-date;status.textContent=Number.isFinite(date)?'SEARCH CHECKED · '+new Date(date).toLocaleString():'SEARCH UPDATE UNAVAILABLE';if(!Number.isFinite(date)||age<0||age>6*3600000||!Array.isArray(data.queries)||!data.queries.length){list.textContent='Recent search data unavailable. Open Google Trends for current queries.';return}const frag=document.createDocumentFragment();data.queries.slice(0,3).forEach(q=>{if(typeof q!=='string'||!q.trim())return;const li=document.createElement('li'),a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(q);a.target='_blank';a.rel='noopener noreferrer';a.textContent=q+' ↗';li.append(a);frag.append(li)});if(frag.childNodes.length)list.replaceChildren(frag);else list.textContent='No search queries available.';})();
 const $=id=>document.getElementById(id),stage=$('feature'),body=$('feature-body'),cat=$('story-category'),title=$('story-title'),summary=$('story-summary'),coverage=$('coverage'),mainLink=$('story-link'),secondary=$('secondary-link'),counter=$('counter'),radar=$('radar-list'),rail=$('progress');
 const period=6000, reduced=window.matchMedia('(prefers-reduced-motion: reduce)'), motionOK=()=>!reduced.matches;
 let current=0,paused=reduced.matches,animationTimer=null,transitionTimer=null,lastTouchX=null,tickerPaused=reduced.matches;
