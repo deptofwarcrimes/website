@@ -20,8 +20,13 @@ NEWS_PAGE = ROOT / "docs" / "news.html"
 RSS_BASE = "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
 TRENDS_RSS = "https://trends.google.com/trending/rss?geo=US"
 CATEGORIES = (
-    ("Democrats", "DEMOCRATS", "Politics", "Democratic Party announcement OR Democrats significant event"),
-    ("Republicans", "REPUBLICANS", "Politics", "Republican Party announcement OR Republicans significant event"),
+    ("U.S. news", "U.S. NEWS", "Politics", "United States national news"),
+    ("Public health", "PUBLIC HEALTH", "Health", "United States public health disease outbreak news"),
+    ("Climate and weather", "CLIMATE", "Climate", "United States climate extreme weather news"),
+    ("Technology", "TECHNOLOGY", "Tech", "technology artificial intelligence news United States"),
+    ("Economy", "ECONOMY", "Economy", "United States economy jobs inflation news"),
+    ("Science", "SCIENCE", "Science", "science discovery research news"),
+    ("Culture", "CULTURE", "Culture", "United States arts culture entertainment news"),
     ("Department of Justice", "DOJ", "Government", "Department of Justice DOJ news"),
     ("Department of Defense", "DOD", "Government", "Department of Defense Pentagon news"),
     ("Immigration and Customs Enforcement", "ICE", "Government", "ICE immigration enforcement news"),
